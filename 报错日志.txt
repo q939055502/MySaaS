@@ -1,0 +1,1340 @@
+2026-07-15 06:27:39.455 | MySaaS 服务启动
+2026-07-15 06:27:39.458 | 2026-07-15 06:27:39.458 | INFO     | __main__:run:69 - 🚀 当前运行环境: prod
+2026-07-15 06:27:39.458 | ▗▄▄▄▖ ▗▖  ▗▖▗▄▄▄▖ ▗▄▄▖  ▗▄▄▖ ▗▄▄▄▖
+2026-07-15 06:27:39.458 | ▐▌   ▐▛▚▖▐▌  █  ▐▌ ▐▌▐▌     █  
+2026-07-15 06:27:39.458 | ▐▛▀▀▘▐▌ ▝▜▌  █  ▐▛▀▜▌ ▝▀▚▖  █  
+2026-07-15 06:27:39.458 | ▐▙▄▄▖▐▌  ▐▌▗▄█▄▖▐▌ ▐▌▗▄▄▞▘  █  
+2026-07-15 06:27:39.458 | 
+2026-07-15 06:27:39.465 | 2026-07-15 06:27:39.464 | DEBUG    | logging:callHandlers:1762 - Using selector: EpollSelector
+2026-07-15 06:27:40.558 | ╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+2026-07-15 06:27:40.558 | │ /home/main.py:72 in run                                                      │
+2026-07-15 06:27:40.558 | │                                                                              │
+2026-07-15 06:27:40.558 | │    69 │   logger.info(worship(env.value))                                    │
+2026-07-15 06:27:40.558 | │    70 │                                                                      │
+2026-07-15 06:27:40.558 | │    71 │   # 启动uvicorn服务                                                  │
+2026-07-15 06:27:40.558 | │ ❱  72 │   uvicorn.run(                                                       │
+2026-07-15 06:27:40.558 | │    73 │   │   app="main:create_app",                                         │
+2026-07-15 06:27:40.558 | │    74 │   │   host=settings.SERVER_HOST,                                     │
+2026-07-15 06:27:40.558 | │    75 │   │   port=settings.SERVER_PORT,                                     │
+2026-07-15 06:27:40.558 | │                                                                              │
+2026-07-15 06:27:40.558 | │ /usr/local/lib/python3.12/site-packages/uvicorn/main.py:620 in run           │
+2026-07-15 06:27:40.558 | │                                                                              │
+2026-07-15 06:27:40.558 | │   617 │   │   │   sock = config.bind_socket()                                │
+2026-07-15 06:27:40.558 | │   618 │   │   │   Multiprocess(config, target=server.run,                    │
+2026-07-15 06:27:40.558 | │       sockets=[sock]).run()                                                  │
+2026-07-15 06:27:40.558 | │   619 │   │   else:                                                          │
+2026-07-15 06:27:40.558 | │ ❱ 620 │   │   │   server.run()                                               │
+2026-07-15 06:27:40.558 | │   621 │   except KeyboardInterrupt:  # pragma: full coverage                 │
+2026-07-15 06:27:40.558 | │   622 │   │   pass                                                           │
+2026-07-15 06:27:40.558 | │   623 │   finally:                                                           │
+2026-07-15 06:27:40.558 | │                                                                              │
+2026-07-15 06:27:40.558 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:75 in run          │
+2026-07-15 06:27:40.558 | │                                                                              │
+2026-07-15 06:27:40.558 | │    72 │   │   return self.config.limit_max_requests + random.randint(0,      │
+2026-07-15 06:27:40.558 | │       self.config.limit_max_requests_jitter)                                 │
+2026-07-15 06:27:40.558 | │    73 │                                                                      │
+2026-07-15 06:27:40.558 | │    74 │   def run(self, sockets: list[socket.socket] | None = None) -> None: │
+2026-07-15 06:27:40.558 | │ ❱  75 │   │   return asyncio_run(self.serve(sockets=sockets),                │
+2026-07-15 06:27:40.558 | │       loop_factory=self.config.get_loop_factory())                           │
+2026-07-15 06:27:40.558 | │    76 │                                                                      │
+2026-07-15 06:27:40.558 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:40.558 | │       -> None:                                                               │
+2026-07-15 06:27:40.558 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:40.558 | │                                                                              │
+2026-07-15 06:27:40.558 | │ /usr/local/lib/python3.12/asyncio/runners.py:195 in run                      │
+2026-07-15 06:27:40.558 | │                                                                              │
+2026-07-15 06:27:40.558 | │   192 │   │   │   "asyncio.run() cannot be called from a running event       │
+2026-07-15 06:27:40.558 | │       loop")                                                                 │
+2026-07-15 06:27:40.558 | │   193 │                                                                      │
+2026-07-15 06:27:40.558 | │   194 │   with Runner(debug=debug, loop_factory=loop_factory) as runner:     │
+2026-07-15 06:27:40.558 | │ ❱ 195 │   │   return runner.run(main)                                        │
+2026-07-15 06:27:40.558 | │   196                                                                        │
+2026-07-15 06:27:40.558 | │   197                                                                        │
+2026-07-15 06:27:40.558 | │   198 def _cancel_all_tasks(loop):                                           │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /usr/local/lib/python3.12/asyncio/runners.py:118 in run                      │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │   115 │   │                                                                  │
+2026-07-15 06:27:40.559 | │   116 │   │   self._interrupt_count = 0                                      │
+2026-07-15 06:27:40.559 | │   117 │   │   try:                                                           │
+2026-07-15 06:27:40.559 | │ ❱ 118 │   │   │   return self._loop.run_until_complete(task)                 │
+2026-07-15 06:27:40.559 | │   119 │   │   except exceptions.CancelledError:                              │
+2026-07-15 06:27:40.559 | │   120 │   │   │   if self._interrupt_count > 0:                              │
+2026-07-15 06:27:40.559 | │   121 │   │   │   │   uncancel = getattr(task, "uncancel", None)             │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /usr/local/lib/python3.12/asyncio/base_events.py:691 in run_until_complete   │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │    688 │   │   if not future.done():                                         │
+2026-07-15 06:27:40.559 | │    689 │   │   │   raise RuntimeError('Event loop stopped before Future      │
+2026-07-15 06:27:40.559 | │        completed.')                                                          │
+2026-07-15 06:27:40.559 | │    690 │   │                                                                 │
+2026-07-15 06:27:40.559 | │ ❱  691 │   │   return future.result()                                        │
+2026-07-15 06:27:40.559 | │    692 │                                                                     │
+2026-07-15 06:27:40.559 | │    693 │   def stop(self):                                                   │
+2026-07-15 06:27:40.559 | │    694 │   │   """Stop running the event loop.                               │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:79 in serve        │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │    76 │                                                                      │
+2026-07-15 06:27:40.559 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:40.559 | │       -> None:                                                               │
+2026-07-15 06:27:40.559 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:40.559 | │ ❱  79 │   │   │   await self._serve(sockets)                                 │
+2026-07-15 06:27:40.559 | │    80 │                                                                      │
+2026-07-15 06:27:40.559 | │    81 │   async def _serve(self, sockets: list[socket.socket] | None = None) │
+2026-07-15 06:27:40.559 | │       -> None:                                                               │
+2026-07-15 06:27:40.559 | │    82 │   │   process_id = os.getpid()                                       │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:86 in _serve       │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │    83 │   │                                                                  │
+2026-07-15 06:27:40.559 | │    84 │   │   config = self.config                                           │
+2026-07-15 06:27:40.559 | │    85 │   │   if not config.loaded:                                          │
+2026-07-15 06:27:40.559 | │ ❱  86 │   │   │   config.load()                                              │
+2026-07-15 06:27:40.559 | │    87 │   │                                                                  │
+2026-07-15 06:27:40.559 | │    88 │   │   self.lifespan = config.lifespan_class(config)                  │
+2026-07-15 06:27:40.559 | │    89                                                                        │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /usr/local/lib/python3.12/site-packages/uvicorn/config.py:484 in load        │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │   481 │   │   self.loaded_app = self.load_app()                              │
+2026-07-15 06:27:40.559 | │   482 │   │                                                                  │
+2026-07-15 06:27:40.559 | │   483 │   │   try:                                                           │
+2026-07-15 06:27:40.559 | │ ❱ 484 │   │   │   self.loaded_app = self.loaded_app()                        │
+2026-07-15 06:27:40.559 | │   485 │   │   except TypeError as exc:                                       │
+2026-07-15 06:27:40.559 | │   486 │   │   │   if self.factory:                                           │
+2026-07-15 06:27:40.559 | │   487 │   │   │   │   logger.error("Error loading ASGI app factory: %s",     │
+2026-07-15 06:27:40.559 | │       exc)                                                                   │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/main.py:26 in create_app                                               │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │    23 │   返回:                                                              │
+2026-07-15 06:27:40.559 | │    24 │   - FastAPI: 已配置生命周期的应用对象。                              │
+2026-07-15 06:27:40.559 | │    25 │   """                                                                │
+2026-07-15 06:27:40.559 | │ ❱  26 │   from app.init_app import lifespan, register_exceptions,            │
+2026-07-15 06:27:40.559 | │       register_files, register_middlewares, register_routers, reset_api_docs │
+2026-07-15 06:27:40.559 | │    27 │   # 创建FastAPI应用                                                  │
+2026-07-15 06:27:40.559 | │    28 │   app = FastAPI(**settings.FASTAPI_CONFIG, lifespan=lifespan)        │
+2026-07-15 06:27:40.559 | │    29 │   # 注册异常处理器                                                   │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/init_app.py:18 in <module>                                         │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │    15 from .core.exceptions import handle_exception                          │
+2026-07-15 06:27:40.559 | │    16 from .core.http_limit import http_limit_callback, ws_limit_callback    │
+2026-07-15 06:27:40.559 | │    17 from .core.logger import logger                                        │
+2026-07-15 06:27:40.559 | │ ❱  18 from .scripts.initialize import InitializeData                         │
+2026-07-15 06:27:40.559 | │    19 from .utils.common_util import import_module, import_modules_async     │
+2026-07-15 06:27:40.559 | │    20 from .utils.console import console_end, console_start                  │
+2026-07-15 06:27:40.559 | │    21                                                                        │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/scripts/initialize.py:17 in <module>                               │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │    14 from sqlalchemy import func, select                                    │
+2026-07-15 06:27:40.559 | │    15 from sqlalchemy.ext.asyncio import AsyncSession                        │
+2026-07-15 06:27:40.559 | │    16                                                                        │
+2026-07-15 06:27:40.559 | │ ❱  17 from app.api.v1.module_platform.email.model import EmailConfigModel,   │
+2026-07-15 06:27:40.559 | │       EmailTemplateModel                                                     │
+2026-07-15 06:27:40.559 | │    18 from app.api.v1.module_platform.invoice.model import InvoiceModel      │
+2026-07-15 06:27:40.559 | │    19 from app.api.v1.module_platform.menu.model import MenuModel            │
+2026-07-15 06:27:40.559 | │    20 from app.api.v1.module_platform.order.model import OrderModel,         │
+2026-07-15 06:27:40.559 | │       PaymentRecordModel, RefundModel                                        │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/api/v1/module_platform/__init__.py:4 in <module>                   │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │    1 from fastapi import APIRouter                                           │
+2026-07-15 06:27:40.559 | │    2                                                                         │
+2026-07-15 06:27:40.559 | │    3 from app.api.v1.module_platform.email.controller import EmailRouter     │
+2026-07-15 06:27:40.559 | │ ❱  4 from app.api.v1.module_platform.invoice.controller import               │
+2026-07-15 06:27:40.559 | │      PlatformInvoiceRouter, TenantInvoiceRouter                              │
+2026-07-15 06:27:40.559 | │    5 from app.api.v1.module_platform.menu.controller import MenuRouter       │
+2026-07-15 06:27:40.559 | │    6 from app.api.v1.module_platform.order.controller import (               │
+2026-07-15 06:27:40.559 | │    7 │   OrderRouter,                                                        │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/api/v1/module_platform/invoice/__init__.py:1 in <module>           │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ ❱ 1 from .controller import PlatformInvoiceRouter, TenantInvoiceRouter       │
+2026-07-15 06:27:40.559 | │   2                                                                          │
+2026-07-15 06:27:40.559 | │   3 __all__ = ["PlatformInvoiceRouter", "TenantInvoiceRouter"]               │
+2026-07-15 06:27:40.559 | │   4                                                                          │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/api/v1/module_platform/invoice/controller.py:19 in <module>        │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │    16 │   InvoiceQueryParam,                                                 │
+2026-07-15 06:27:40.559 | │    17 │   InvoiceVoidSchema,                                                 │
+2026-07-15 06:27:40.559 | │    18 )                                                                      │
+2026-07-15 06:27:40.559 | │ ❱  19 from .service import InvoicePlatformService, InvoiceTenantService      │
+2026-07-15 06:27:40.559 | │    20                                                                        │
+2026-07-15 06:27:40.559 | │    21 TenantInvoiceRouter = APIRouter(prefix="/tenant/invoice",              │
+2026-07-15 06:27:40.559 | │       route_class=OperationLogRoute, tags=["平台管理", "发票管理"])          │
+2026-07-15 06:27:40.559 | │    22                                                                        │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/api/v1/module_platform/invoice/service.py:5 in <module>            │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │     2 import random                                                          │
+2026-07-15 06:27:40.559 | │     3 from datetime import date, datetime, timedelta                         │
+2026-07-15 06:27:40.559 | │     4                                                                        │
+2026-07-15 06:27:40.559 | │ ❱   5 from app.api.v1.module_platform.order.crud import OrderCRUD            │
+2026-07-15 06:27:40.559 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:40.559 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:40.559 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/api/v1/module_platform/order/__init__.py:1 in <module>             │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ ❱ 1 from .controller import OrderRouter, PaymentRouter, RefundRouter,        │
+2026-07-15 06:27:40.559 | │     TenantOrderRouter                                                        │
+2026-07-15 06:27:40.559 | │   2                                                                          │
+2026-07-15 06:27:40.559 | │   3 __all__ = ["OrderRouter", "PaymentRouter", "RefundRouter",               │
+2026-07-15 06:27:40.559 | │     "TenantOrderRouter"]                                                     │
+2026-07-15 06:27:40.559 | │   4                                                                          │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/api/v1/module_platform/order/controller.py:28 in <module>          │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │    25 │   RefundOutSchema,                                                   │
+2026-07-15 06:27:40.559 | │    26 │   RefundReviewSchema,                                                │
+2026-07-15 06:27:40.559 | │    27 )                                                                      │
+2026-07-15 06:27:40.559 | │ ❱  28 from .service import OrderService, PaymentService, RefundService       │
+2026-07-15 06:27:40.559 | │    29                                                                        │
+2026-07-15 06:27:40.559 | │    30 OrderRouter = APIRouter(route_class=OperationLogRoute,                 │
+2026-07-15 06:27:40.559 | │       prefix="/order", tags=["平台管理", "订单管理"])                        │
+2026-07-15 06:27:40.559 | │    31 PaymentRouter = APIRouter(route_class=OperationLogRoute,               │
+2026-07-15 06:27:40.559 | │       prefix="/payment", tags=["平台管理", "支付管理"])                      │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/api/v1/module_platform/order/service.py:9 in <module>              │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:40.559 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:40.559 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:40.559 | │ ❱   9 from app.utils.payment import create_payment_gateway                   │
+2026-07-15 06:27:40.559 | │    10                                                                        │
+2026-07-15 06:27:40.559 | │    11 from .crud import OrderCRUD, PaymentRecordCRUD, RefundCRUD             │
+2026-07-15 06:27:40.559 | │    12 from .model import OrderModel                                          │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │ /home/app/utils/payment.py:10 in <module>                                    │
+2026-07-15 06:27:40.559 | │                                                                              │
+2026-07-15 06:27:40.559 | │     7 from typing import Any                                                 │
+2026-07-15 06:27:40.559 | │     8 from urllib.parse import urlencode                                     │
+2026-07-15 06:27:40.559 | │     9                                                                        │
+2026-07-15 06:27:40.559 | │ ❱  10 from cryptography.hazmat.primitives import hashes, serialization       │
+2026-07-15 06:27:40.559 | │    11 from cryptography.hazmat.primitives.asymmetric import padding, rsa     │
+2026-07-15 06:27:40.559 | │    12                                                                        │
+2026-07-15 06:27:40.559 | │    13 from app.config.setting import settings                                │
+2026-07-15 06:27:40.559 | ╰──────────────────────────────────────────────────────────────────────────────╯
+2026-07-15 06:27:40.559 | ModuleNotFoundError: No module named 'cryptography'
+2026-07-15 06:27:41.654 | MySaaS 服务启动
+2026-07-15 06:27:41.656 | 2026-07-15 06:27:41.656 | INFO     | __main__:run:69 - 🚀 当前运行环境: prod
+2026-07-15 06:27:41.656 | ▗▄▄▄▖ ▗▖  ▗▖▗▄▄▄▖ ▗▄▄▖  ▗▄▄▖ ▗▄▄▄▖
+2026-07-15 06:27:41.656 | ▐▌   ▐▛▚▖▐▌  █  ▐▌ ▐▌▐▌     █  
+2026-07-15 06:27:41.656 | ▐▛▀▀▘▐▌ ▝▜▌  █  ▐▛▀▜▌ ▝▀▚▖  █  
+2026-07-15 06:27:41.656 | ▐▙▄▄▖▐▌  ▐▌▗▄█▄▖▐▌ ▐▌▗▄▄▞▘  █  
+2026-07-15 06:27:41.656 | 
+2026-07-15 06:27:41.662 | 2026-07-15 06:27:41.662 | DEBUG    | logging:callHandlers:1762 - Using selector: EpollSelector
+2026-07-15 06:27:42.439 | ╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+2026-07-15 06:27:42.439 | │ /home/main.py:72 in run                                                      │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    69 │   logger.info(worship(env.value))                                    │
+2026-07-15 06:27:42.439 | │    70 │                                                                      │
+2026-07-15 06:27:42.439 | │    71 │   # 启动uvicorn服务                                                  │
+2026-07-15 06:27:42.439 | │ ❱  72 │   uvicorn.run(                                                       │
+2026-07-15 06:27:42.439 | │    73 │   │   app="main:create_app",                                         │
+2026-07-15 06:27:42.439 | │    74 │   │   host=settings.SERVER_HOST,                                     │
+2026-07-15 06:27:42.439 | │    75 │   │   port=settings.SERVER_PORT,                                     │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /usr/local/lib/python3.12/site-packages/uvicorn/main.py:620 in run           │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │   617 │   │   │   sock = config.bind_socket()                                │
+2026-07-15 06:27:42.439 | │   618 │   │   │   Multiprocess(config, target=server.run,                    │
+2026-07-15 06:27:42.439 | │       sockets=[sock]).run()                                                  │
+2026-07-15 06:27:42.439 | │   619 │   │   else:                                                          │
+2026-07-15 06:27:42.439 | │ ❱ 620 │   │   │   server.run()                                               │
+2026-07-15 06:27:42.439 | │   621 │   except KeyboardInterrupt:  # pragma: full coverage                 │
+2026-07-15 06:27:42.439 | │   622 │   │   pass                                                           │
+2026-07-15 06:27:42.439 | │   623 │   finally:                                                           │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:75 in run          │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    72 │   │   return self.config.limit_max_requests + random.randint(0,      │
+2026-07-15 06:27:42.439 | │       self.config.limit_max_requests_jitter)                                 │
+2026-07-15 06:27:42.439 | │    73 │                                                                      │
+2026-07-15 06:27:42.439 | │    74 │   def run(self, sockets: list[socket.socket] | None = None) -> None: │
+2026-07-15 06:27:42.439 | │ ❱  75 │   │   return asyncio_run(self.serve(sockets=sockets),                │
+2026-07-15 06:27:42.439 | │       loop_factory=self.config.get_loop_factory())                           │
+2026-07-15 06:27:42.439 | │    76 │                                                                      │
+2026-07-15 06:27:42.439 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:42.439 | │       -> None:                                                               │
+2026-07-15 06:27:42.439 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /usr/local/lib/python3.12/asyncio/runners.py:195 in run                      │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │   192 │   │   │   "asyncio.run() cannot be called from a running event       │
+2026-07-15 06:27:42.439 | │       loop")                                                                 │
+2026-07-15 06:27:42.439 | │   193 │                                                                      │
+2026-07-15 06:27:42.439 | │   194 │   with Runner(debug=debug, loop_factory=loop_factory) as runner:     │
+2026-07-15 06:27:42.439 | │ ❱ 195 │   │   return runner.run(main)                                        │
+2026-07-15 06:27:42.439 | │   196                                                                        │
+2026-07-15 06:27:42.439 | │   197                                                                        │
+2026-07-15 06:27:42.439 | │   198 def _cancel_all_tasks(loop):                                           │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /usr/local/lib/python3.12/asyncio/runners.py:118 in run                      │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │   115 │   │                                                                  │
+2026-07-15 06:27:42.439 | │   116 │   │   self._interrupt_count = 0                                      │
+2026-07-15 06:27:42.439 | │   117 │   │   try:                                                           │
+2026-07-15 06:27:42.439 | │ ❱ 118 │   │   │   return self._loop.run_until_complete(task)                 │
+2026-07-15 06:27:42.439 | │   119 │   │   except exceptions.CancelledError:                              │
+2026-07-15 06:27:42.439 | │   120 │   │   │   if self._interrupt_count > 0:                              │
+2026-07-15 06:27:42.439 | │   121 │   │   │   │   uncancel = getattr(task, "uncancel", None)             │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /usr/local/lib/python3.12/asyncio/base_events.py:691 in run_until_complete   │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    688 │   │   if not future.done():                                         │
+2026-07-15 06:27:42.439 | │    689 │   │   │   raise RuntimeError('Event loop stopped before Future      │
+2026-07-15 06:27:42.439 | │        completed.')                                                          │
+2026-07-15 06:27:42.439 | │    690 │   │                                                                 │
+2026-07-15 06:27:42.439 | │ ❱  691 │   │   return future.result()                                        │
+2026-07-15 06:27:42.439 | │    692 │                                                                     │
+2026-07-15 06:27:42.439 | │    693 │   def stop(self):                                                   │
+2026-07-15 06:27:42.439 | │    694 │   │   """Stop running the event loop.                               │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:79 in serve        │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    76 │                                                                      │
+2026-07-15 06:27:42.439 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:42.439 | │       -> None:                                                               │
+2026-07-15 06:27:42.439 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:42.439 | │ ❱  79 │   │   │   await self._serve(sockets)                                 │
+2026-07-15 06:27:42.439 | │    80 │                                                                      │
+2026-07-15 06:27:42.439 | │    81 │   async def _serve(self, sockets: list[socket.socket] | None = None) │
+2026-07-15 06:27:42.439 | │       -> None:                                                               │
+2026-07-15 06:27:42.439 | │    82 │   │   process_id = os.getpid()                                       │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:86 in _serve       │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    83 │   │                                                                  │
+2026-07-15 06:27:42.439 | │    84 │   │   config = self.config                                           │
+2026-07-15 06:27:42.439 | │    85 │   │   if not config.loaded:                                          │
+2026-07-15 06:27:42.439 | │ ❱  86 │   │   │   config.load()                                              │
+2026-07-15 06:27:42.439 | │    87 │   │                                                                  │
+2026-07-15 06:27:42.439 | │    88 │   │   self.lifespan = config.lifespan_class(config)                  │
+2026-07-15 06:27:42.439 | │    89                                                                        │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /usr/local/lib/python3.12/site-packages/uvicorn/config.py:484 in load        │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │   481 │   │   self.loaded_app = self.load_app()                              │
+2026-07-15 06:27:42.439 | │   482 │   │                                                                  │
+2026-07-15 06:27:42.439 | │   483 │   │   try:                                                           │
+2026-07-15 06:27:42.439 | │ ❱ 484 │   │   │   self.loaded_app = self.loaded_app()                        │
+2026-07-15 06:27:42.439 | │   485 │   │   except TypeError as exc:                                       │
+2026-07-15 06:27:42.439 | │   486 │   │   │   if self.factory:                                           │
+2026-07-15 06:27:42.439 | │   487 │   │   │   │   logger.error("Error loading ASGI app factory: %s",     │
+2026-07-15 06:27:42.439 | │       exc)                                                                   │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/main.py:26 in create_app                                               │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    23 │   返回:                                                              │
+2026-07-15 06:27:42.439 | │    24 │   - FastAPI: 已配置生命周期的应用对象。                              │
+2026-07-15 06:27:42.439 | │    25 │   """                                                                │
+2026-07-15 06:27:42.439 | │ ❱  26 │   from app.init_app import lifespan, register_exceptions,            │
+2026-07-15 06:27:42.439 | │       register_files, register_middlewares, register_routers, reset_api_docs │
+2026-07-15 06:27:42.439 | │    27 │   # 创建FastAPI应用                                                  │
+2026-07-15 06:27:42.439 | │    28 │   app = FastAPI(**settings.FASTAPI_CONFIG, lifespan=lifespan)        │
+2026-07-15 06:27:42.439 | │    29 │   # 注册异常处理器                                                   │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/init_app.py:18 in <module>                                         │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    15 from .core.exceptions import handle_exception                          │
+2026-07-15 06:27:42.439 | │    16 from .core.http_limit import http_limit_callback, ws_limit_callback    │
+2026-07-15 06:27:42.439 | │    17 from .core.logger import logger                                        │
+2026-07-15 06:27:42.439 | │ ❱  18 from .scripts.initialize import InitializeData                         │
+2026-07-15 06:27:42.439 | │    19 from .utils.common_util import import_module, import_modules_async     │
+2026-07-15 06:27:42.439 | │    20 from .utils.console import console_end, console_start                  │
+2026-07-15 06:27:42.439 | │    21                                                                        │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/scripts/initialize.py:17 in <module>                               │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    14 from sqlalchemy import func, select                                    │
+2026-07-15 06:27:42.439 | │    15 from sqlalchemy.ext.asyncio import AsyncSession                        │
+2026-07-15 06:27:42.439 | │    16                                                                        │
+2026-07-15 06:27:42.439 | │ ❱  17 from app.api.v1.module_platform.email.model import EmailConfigModel,   │
+2026-07-15 06:27:42.439 | │       EmailTemplateModel                                                     │
+2026-07-15 06:27:42.439 | │    18 from app.api.v1.module_platform.invoice.model import InvoiceModel      │
+2026-07-15 06:27:42.439 | │    19 from app.api.v1.module_platform.menu.model import MenuModel            │
+2026-07-15 06:27:42.439 | │    20 from app.api.v1.module_platform.order.model import OrderModel,         │
+2026-07-15 06:27:42.439 | │       PaymentRecordModel, RefundModel                                        │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/api/v1/module_platform/__init__.py:4 in <module>                   │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    1 from fastapi import APIRouter                                           │
+2026-07-15 06:27:42.439 | │    2                                                                         │
+2026-07-15 06:27:42.439 | │    3 from app.api.v1.module_platform.email.controller import EmailRouter     │
+2026-07-15 06:27:42.439 | │ ❱  4 from app.api.v1.module_platform.invoice.controller import               │
+2026-07-15 06:27:42.439 | │      PlatformInvoiceRouter, TenantInvoiceRouter                              │
+2026-07-15 06:27:42.439 | │    5 from app.api.v1.module_platform.menu.controller import MenuRouter       │
+2026-07-15 06:27:42.439 | │    6 from app.api.v1.module_platform.order.controller import (               │
+2026-07-15 06:27:42.439 | │    7 │   OrderRouter,                                                        │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/api/v1/module_platform/invoice/__init__.py:1 in <module>           │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ ❱ 1 from .controller import PlatformInvoiceRouter, TenantInvoiceRouter       │
+2026-07-15 06:27:42.439 | │   2                                                                          │
+2026-07-15 06:27:42.439 | │   3 __all__ = ["PlatformInvoiceRouter", "TenantInvoiceRouter"]               │
+2026-07-15 06:27:42.439 | │   4                                                                          │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/api/v1/module_platform/invoice/controller.py:19 in <module>        │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    16 │   InvoiceQueryParam,                                                 │
+2026-07-15 06:27:42.439 | │    17 │   InvoiceVoidSchema,                                                 │
+2026-07-15 06:27:42.439 | │    18 )                                                                      │
+2026-07-15 06:27:42.439 | │ ❱  19 from .service import InvoicePlatformService, InvoiceTenantService      │
+2026-07-15 06:27:42.439 | │    20                                                                        │
+2026-07-15 06:27:42.439 | │    21 TenantInvoiceRouter = APIRouter(prefix="/tenant/invoice",              │
+2026-07-15 06:27:42.439 | │       route_class=OperationLogRoute, tags=["平台管理", "发票管理"])          │
+2026-07-15 06:27:42.439 | │    22                                                                        │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/api/v1/module_platform/invoice/service.py:5 in <module>            │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │     2 import random                                                          │
+2026-07-15 06:27:42.439 | │     3 from datetime import date, datetime, timedelta                         │
+2026-07-15 06:27:42.439 | │     4                                                                        │
+2026-07-15 06:27:42.439 | │ ❱   5 from app.api.v1.module_platform.order.crud import OrderCRUD            │
+2026-07-15 06:27:42.439 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:42.439 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:42.439 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/api/v1/module_platform/order/__init__.py:1 in <module>             │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ ❱ 1 from .controller import OrderRouter, PaymentRouter, RefundRouter,        │
+2026-07-15 06:27:42.439 | │     TenantOrderRouter                                                        │
+2026-07-15 06:27:42.439 | │   2                                                                          │
+2026-07-15 06:27:42.439 | │   3 __all__ = ["OrderRouter", "PaymentRouter", "RefundRouter",               │
+2026-07-15 06:27:42.439 | │     "TenantOrderRouter"]                                                     │
+2026-07-15 06:27:42.439 | │   4                                                                          │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/api/v1/module_platform/order/controller.py:28 in <module>          │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │    25 │   RefundOutSchema,                                                   │
+2026-07-15 06:27:42.439 | │    26 │   RefundReviewSchema,                                                │
+2026-07-15 06:27:42.439 | │    27 )                                                                      │
+2026-07-15 06:27:42.439 | │ ❱  28 from .service import OrderService, PaymentService, RefundService       │
+2026-07-15 06:27:42.439 | │    29                                                                        │
+2026-07-15 06:27:42.439 | │    30 OrderRouter = APIRouter(route_class=OperationLogRoute,                 │
+2026-07-15 06:27:42.439 | │       prefix="/order", tags=["平台管理", "订单管理"])                        │
+2026-07-15 06:27:42.439 | │    31 PaymentRouter = APIRouter(route_class=OperationLogRoute,               │
+2026-07-15 06:27:42.439 | │       prefix="/payment", tags=["平台管理", "支付管理"])                      │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/api/v1/module_platform/order/service.py:9 in <module>              │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:42.439 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:42.439 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:42.439 | │ ❱   9 from app.utils.payment import create_payment_gateway                   │
+2026-07-15 06:27:42.439 | │    10                                                                        │
+2026-07-15 06:27:42.439 | │    11 from .crud import OrderCRUD, PaymentRecordCRUD, RefundCRUD             │
+2026-07-15 06:27:42.439 | │    12 from .model import OrderModel                                          │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │ /home/app/utils/payment.py:10 in <module>                                    │
+2026-07-15 06:27:42.439 | │                                                                              │
+2026-07-15 06:27:42.439 | │     7 from typing import Any                                                 │
+2026-07-15 06:27:42.439 | │     8 from urllib.parse import urlencode                                     │
+2026-07-15 06:27:42.439 | │     9                                                                        │
+2026-07-15 06:27:42.439 | │ ❱  10 from cryptography.hazmat.primitives import hashes, serialization       │
+2026-07-15 06:27:42.439 | │    11 from cryptography.hazmat.primitives.asymmetric import padding, rsa     │
+2026-07-15 06:27:42.439 | │    12                                                                        │
+2026-07-15 06:27:42.439 | │    13 from app.config.setting import settings                                │
+2026-07-15 06:27:42.439 | ╰──────────────────────────────────────────────────────────────────────────────╯
+2026-07-15 06:27:42.439 | ModuleNotFoundError: No module named 'cryptography'
+2026-07-15 06:27:43.490 | MySaaS 服务启动
+2026-07-15 06:27:43.492 | 2026-07-15 06:27:43.492 | INFO     | __main__:run:69 - 🚀 当前运行环境: prod
+2026-07-15 06:27:43.492 | ▗▄▄▄▖ ▗▖  ▗▖▗▄▄▄▖ ▗▄▄▖  ▗▄▄▖ ▗▄▄▄▖
+2026-07-15 06:27:43.492 | ▐▌   ▐▛▚▖▐▌  █  ▐▌ ▐▌▐▌     █  
+2026-07-15 06:27:43.492 | ▐▛▀▀▘▐▌ ▝▜▌  █  ▐▛▀▜▌ ▝▀▚▖  █  
+2026-07-15 06:27:43.492 | ▐▙▄▄▖▐▌  ▐▌▗▄█▄▖▐▌ ▐▌▗▄▄▞▘  █  
+2026-07-15 06:27:43.492 | 
+2026-07-15 06:27:43.498 | 2026-07-15 06:27:43.498 | DEBUG    | logging:callHandlers:1762 - Using selector: EpollSelector
+2026-07-15 06:27:44.290 | ╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+2026-07-15 06:27:44.290 | │ /home/main.py:72 in run                                                      │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    69 │   logger.info(worship(env.value))                                    │
+2026-07-15 06:27:44.290 | │    70 │                                                                      │
+2026-07-15 06:27:44.290 | │    71 │   # 启动uvicorn服务                                                  │
+2026-07-15 06:27:44.290 | │ ❱  72 │   uvicorn.run(                                                       │
+2026-07-15 06:27:44.290 | │    73 │   │   app="main:create_app",                                         │
+2026-07-15 06:27:44.290 | │    74 │   │   host=settings.SERVER_HOST,                                     │
+2026-07-15 06:27:44.290 | │    75 │   │   port=settings.SERVER_PORT,                                     │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /usr/local/lib/python3.12/site-packages/uvicorn/main.py:620 in run           │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │   617 │   │   │   sock = config.bind_socket()                                │
+2026-07-15 06:27:44.290 | │   618 │   │   │   Multiprocess(config, target=server.run,                    │
+2026-07-15 06:27:44.290 | │       sockets=[sock]).run()                                                  │
+2026-07-15 06:27:44.290 | │   619 │   │   else:                                                          │
+2026-07-15 06:27:44.290 | │ ❱ 620 │   │   │   server.run()                                               │
+2026-07-15 06:27:44.290 | │   621 │   except KeyboardInterrupt:  # pragma: full coverage                 │
+2026-07-15 06:27:44.290 | │   622 │   │   pass                                                           │
+2026-07-15 06:27:44.290 | │   623 │   finally:                                                           │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:75 in run          │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    72 │   │   return self.config.limit_max_requests + random.randint(0,      │
+2026-07-15 06:27:44.290 | │       self.config.limit_max_requests_jitter)                                 │
+2026-07-15 06:27:44.290 | │    73 │                                                                      │
+2026-07-15 06:27:44.290 | │    74 │   def run(self, sockets: list[socket.socket] | None = None) -> None: │
+2026-07-15 06:27:44.290 | │ ❱  75 │   │   return asyncio_run(self.serve(sockets=sockets),                │
+2026-07-15 06:27:44.290 | │       loop_factory=self.config.get_loop_factory())                           │
+2026-07-15 06:27:44.290 | │    76 │                                                                      │
+2026-07-15 06:27:44.290 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:44.290 | │       -> None:                                                               │
+2026-07-15 06:27:44.290 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /usr/local/lib/python3.12/asyncio/runners.py:195 in run                      │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │   192 │   │   │   "asyncio.run() cannot be called from a running event       │
+2026-07-15 06:27:44.290 | │       loop")                                                                 │
+2026-07-15 06:27:44.290 | │   193 │                                                                      │
+2026-07-15 06:27:44.290 | │   194 │   with Runner(debug=debug, loop_factory=loop_factory) as runner:     │
+2026-07-15 06:27:44.290 | │ ❱ 195 │   │   return runner.run(main)                                        │
+2026-07-15 06:27:44.290 | │   196                                                                        │
+2026-07-15 06:27:44.290 | │   197                                                                        │
+2026-07-15 06:27:44.290 | │   198 def _cancel_all_tasks(loop):                                           │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /usr/local/lib/python3.12/asyncio/runners.py:118 in run                      │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │   115 │   │                                                                  │
+2026-07-15 06:27:44.290 | │   116 │   │   self._interrupt_count = 0                                      │
+2026-07-15 06:27:44.290 | │   117 │   │   try:                                                           │
+2026-07-15 06:27:44.290 | │ ❱ 118 │   │   │   return self._loop.run_until_complete(task)                 │
+2026-07-15 06:27:44.290 | │   119 │   │   except exceptions.CancelledError:                              │
+2026-07-15 06:27:44.290 | │   120 │   │   │   if self._interrupt_count > 0:                              │
+2026-07-15 06:27:44.290 | │   121 │   │   │   │   uncancel = getattr(task, "uncancel", None)             │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /usr/local/lib/python3.12/asyncio/base_events.py:691 in run_until_complete   │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    688 │   │   if not future.done():                                         │
+2026-07-15 06:27:44.290 | │    689 │   │   │   raise RuntimeError('Event loop stopped before Future      │
+2026-07-15 06:27:44.290 | │        completed.')                                                          │
+2026-07-15 06:27:44.290 | │    690 │   │                                                                 │
+2026-07-15 06:27:44.290 | │ ❱  691 │   │   return future.result()                                        │
+2026-07-15 06:27:44.290 | │    692 │                                                                     │
+2026-07-15 06:27:44.290 | │    693 │   def stop(self):                                                   │
+2026-07-15 06:27:44.290 | │    694 │   │   """Stop running the event loop.                               │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:79 in serve        │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    76 │                                                                      │
+2026-07-15 06:27:44.290 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:44.290 | │       -> None:                                                               │
+2026-07-15 06:27:44.290 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:44.290 | │ ❱  79 │   │   │   await self._serve(sockets)                                 │
+2026-07-15 06:27:44.290 | │    80 │                                                                      │
+2026-07-15 06:27:44.290 | │    81 │   async def _serve(self, sockets: list[socket.socket] | None = None) │
+2026-07-15 06:27:44.290 | │       -> None:                                                               │
+2026-07-15 06:27:44.290 | │    82 │   │   process_id = os.getpid()                                       │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:86 in _serve       │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    83 │   │                                                                  │
+2026-07-15 06:27:44.290 | │    84 │   │   config = self.config                                           │
+2026-07-15 06:27:44.290 | │    85 │   │   if not config.loaded:                                          │
+2026-07-15 06:27:44.290 | │ ❱  86 │   │   │   config.load()                                              │
+2026-07-15 06:27:44.290 | │    87 │   │                                                                  │
+2026-07-15 06:27:44.290 | │    88 │   │   self.lifespan = config.lifespan_class(config)                  │
+2026-07-15 06:27:44.290 | │    89                                                                        │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /usr/local/lib/python3.12/site-packages/uvicorn/config.py:484 in load        │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │   481 │   │   self.loaded_app = self.load_app()                              │
+2026-07-15 06:27:44.290 | │   482 │   │                                                                  │
+2026-07-15 06:27:44.290 | │   483 │   │   try:                                                           │
+2026-07-15 06:27:44.290 | │ ❱ 484 │   │   │   self.loaded_app = self.loaded_app()                        │
+2026-07-15 06:27:44.290 | │   485 │   │   except TypeError as exc:                                       │
+2026-07-15 06:27:44.290 | │   486 │   │   │   if self.factory:                                           │
+2026-07-15 06:27:44.290 | │   487 │   │   │   │   logger.error("Error loading ASGI app factory: %s",     │
+2026-07-15 06:27:44.290 | │       exc)                                                                   │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/main.py:26 in create_app                                               │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    23 │   返回:                                                              │
+2026-07-15 06:27:44.290 | │    24 │   - FastAPI: 已配置生命周期的应用对象。                              │
+2026-07-15 06:27:44.290 | │    25 │   """                                                                │
+2026-07-15 06:27:44.290 | │ ❱  26 │   from app.init_app import lifespan, register_exceptions,            │
+2026-07-15 06:27:44.290 | │       register_files, register_middlewares, register_routers, reset_api_docs │
+2026-07-15 06:27:44.290 | │    27 │   # 创建FastAPI应用                                                  │
+2026-07-15 06:27:44.290 | │    28 │   app = FastAPI(**settings.FASTAPI_CONFIG, lifespan=lifespan)        │
+2026-07-15 06:27:44.290 | │    29 │   # 注册异常处理器                                                   │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/app/init_app.py:18 in <module>                                         │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    15 from .core.exceptions import handle_exception                          │
+2026-07-15 06:27:44.290 | │    16 from .core.http_limit import http_limit_callback, ws_limit_callback    │
+2026-07-15 06:27:44.290 | │    17 from .core.logger import logger                                        │
+2026-07-15 06:27:44.290 | │ ❱  18 from .scripts.initialize import InitializeData                         │
+2026-07-15 06:27:44.290 | │    19 from .utils.common_util import import_module, import_modules_async     │
+2026-07-15 06:27:44.290 | │    20 from .utils.console import console_end, console_start                  │
+2026-07-15 06:27:44.290 | │    21                                                                        │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/app/scripts/initialize.py:17 in <module>                               │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    14 from sqlalchemy import func, select                                    │
+2026-07-15 06:27:44.290 | │    15 from sqlalchemy.ext.asyncio import AsyncSession                        │
+2026-07-15 06:27:44.290 | │    16                                                                        │
+2026-07-15 06:27:44.290 | │ ❱  17 from app.api.v1.module_platform.email.model import EmailConfigModel,   │
+2026-07-15 06:27:44.290 | │       EmailTemplateModel                                                     │
+2026-07-15 06:27:44.290 | │    18 from app.api.v1.module_platform.invoice.model import InvoiceModel      │
+2026-07-15 06:27:44.290 | │    19 from app.api.v1.module_platform.menu.model import MenuModel            │
+2026-07-15 06:27:44.290 | │    20 from app.api.v1.module_platform.order.model import OrderModel,         │
+2026-07-15 06:27:44.290 | │       PaymentRecordModel, RefundModel                                        │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/app/api/v1/module_platform/__init__.py:4 in <module>                   │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    1 from fastapi import APIRouter                                           │
+2026-07-15 06:27:44.290 | │    2                                                                         │
+2026-07-15 06:27:44.290 | │    3 from app.api.v1.module_platform.email.controller import EmailRouter     │
+2026-07-15 06:27:44.290 | │ ❱  4 from app.api.v1.module_platform.invoice.controller import               │
+2026-07-15 06:27:44.290 | │      PlatformInvoiceRouter, TenantInvoiceRouter                              │
+2026-07-15 06:27:44.290 | │    5 from app.api.v1.module_platform.menu.controller import MenuRouter       │
+2026-07-15 06:27:44.290 | │    6 from app.api.v1.module_platform.order.controller import (               │
+2026-07-15 06:27:44.290 | │    7 │   OrderRouter,                                                        │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/app/api/v1/module_platform/invoice/__init__.py:1 in <module>           │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ ❱ 1 from .controller import PlatformInvoiceRouter, TenantInvoiceRouter       │
+2026-07-15 06:27:44.290 | │   2                                                                          │
+2026-07-15 06:27:44.290 | │   3 __all__ = ["PlatformInvoiceRouter", "TenantInvoiceRouter"]               │
+2026-07-15 06:27:44.290 | │   4                                                                          │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/app/api/v1/module_platform/invoice/controller.py:19 in <module>        │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    16 │   InvoiceQueryParam,                                                 │
+2026-07-15 06:27:44.290 | │    17 │   InvoiceVoidSchema,                                                 │
+2026-07-15 06:27:44.290 | │    18 )                                                                      │
+2026-07-15 06:27:44.290 | │ ❱  19 from .service import InvoicePlatformService, InvoiceTenantService      │
+2026-07-15 06:27:44.290 | │    20                                                                        │
+2026-07-15 06:27:44.290 | │    21 TenantInvoiceRouter = APIRouter(prefix="/tenant/invoice",              │
+2026-07-15 06:27:44.290 | │       route_class=OperationLogRoute, tags=["平台管理", "发票管理"])          │
+2026-07-15 06:27:44.290 | │    22                                                                        │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/app/api/v1/module_platform/invoice/service.py:5 in <module>            │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │     2 import random                                                          │
+2026-07-15 06:27:44.290 | │     3 from datetime import date, datetime, timedelta                         │
+2026-07-15 06:27:44.290 | │     4                                                                        │
+2026-07-15 06:27:44.290 | │ ❱   5 from app.api.v1.module_platform.order.crud import OrderCRUD            │
+2026-07-15 06:27:44.290 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:44.290 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:44.290 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/app/api/v1/module_platform/order/__init__.py:1 in <module>             │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ ❱ 1 from .controller import OrderRouter, PaymentRouter, RefundRouter,        │
+2026-07-15 06:27:44.290 | │     TenantOrderRouter                                                        │
+2026-07-15 06:27:44.290 | │   2                                                                          │
+2026-07-15 06:27:44.290 | │   3 __all__ = ["OrderRouter", "PaymentRouter", "RefundRouter",               │
+2026-07-15 06:27:44.290 | │     "TenantOrderRouter"]                                                     │
+2026-07-15 06:27:44.290 | │   4                                                                          │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/app/api/v1/module_platform/order/controller.py:28 in <module>          │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │    25 │   RefundOutSchema,                                                   │
+2026-07-15 06:27:44.290 | │    26 │   RefundReviewSchema,                                                │
+2026-07-15 06:27:44.290 | │    27 )                                                                      │
+2026-07-15 06:27:44.290 | │ ❱  28 from .service import OrderService, PaymentService, RefundService       │
+2026-07-15 06:27:44.290 | │    29                                                                        │
+2026-07-15 06:27:44.290 | │    30 OrderRouter = APIRouter(route_class=OperationLogRoute,                 │
+2026-07-15 06:27:44.290 | │       prefix="/order", tags=["平台管理", "订单管理"])                        │
+2026-07-15 06:27:44.290 | │    31 PaymentRouter = APIRouter(route_class=OperationLogRoute,               │
+2026-07-15 06:27:44.290 | │       prefix="/payment", tags=["平台管理", "支付管理"])                      │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │ /home/app/api/v1/module_platform/order/service.py:9 in <module>              │
+2026-07-15 06:27:44.290 | │                                                                              │
+2026-07-15 06:27:44.290 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:44.290 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:44.290 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:44.291 | │ ❱   9 from app.utils.payment import create_payment_gateway                   │
+2026-07-15 06:27:44.291 | │    10                                                                        │
+2026-07-15 06:27:44.291 | │    11 from .crud import OrderCRUD, PaymentRecordCRUD, RefundCRUD             │
+2026-07-15 06:27:44.291 | │    12 from .model import OrderModel                                          │
+2026-07-15 06:27:44.291 | │                                                                              │
+2026-07-15 06:27:44.291 | │ /home/app/utils/payment.py:10 in <module>                                    │
+2026-07-15 06:27:44.291 | │                                                                              │
+2026-07-15 06:27:44.291 | │     7 from typing import Any                                                 │
+2026-07-15 06:27:44.291 | │     8 from urllib.parse import urlencode                                     │
+2026-07-15 06:27:44.291 | │     9                                                                        │
+2026-07-15 06:27:44.291 | │ ❱  10 from cryptography.hazmat.primitives import hashes, serialization       │
+2026-07-15 06:27:44.291 | │    11 from cryptography.hazmat.primitives.asymmetric import padding, rsa     │
+2026-07-15 06:27:44.291 | │    12                                                                        │
+2026-07-15 06:27:44.291 | │    13 from app.config.setting import settings                                │
+2026-07-15 06:27:44.291 | ╰──────────────────────────────────────────────────────────────────────────────╯
+2026-07-15 06:27:44.291 | ModuleNotFoundError: No module named 'cryptography'
+2026-07-15 06:27:45.534 | MySaaS 服务启动
+2026-07-15 06:27:45.537 | 2026-07-15 06:27:45.537 | INFO     | __main__:run:69 - 🚀 当前运行环境: prod
+2026-07-15 06:27:45.537 | ▗▄▄▄▖ ▗▖  ▗▖▗▄▄▄▖ ▗▄▄▖  ▗▄▄▖ ▗▄▄▄▖
+2026-07-15 06:27:45.537 | ▐▌   ▐▛▚▖▐▌  █  ▐▌ ▐▌▐▌     █  
+2026-07-15 06:27:45.537 | ▐▛▀▀▘▐▌ ▝▜▌  █  ▐▛▀▜▌ ▝▀▚▖  █  
+2026-07-15 06:27:45.537 | ▐▙▄▄▖▐▌  ▐▌▗▄█▄▖▐▌ ▐▌▗▄▄▞▘  █  
+2026-07-15 06:27:45.537 | 
+2026-07-15 06:27:45.542 | 2026-07-15 06:27:45.542 | DEBUG    | logging:callHandlers:1762 - Using selector: EpollSelector
+2026-07-15 06:27:46.313 | ╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+2026-07-15 06:27:46.313 | │ /home/main.py:72 in run                                                      │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    69 │   logger.info(worship(env.value))                                    │
+2026-07-15 06:27:46.313 | │    70 │                                                                      │
+2026-07-15 06:27:46.313 | │    71 │   # 启动uvicorn服务                                                  │
+2026-07-15 06:27:46.313 | │ ❱  72 │   uvicorn.run(                                                       │
+2026-07-15 06:27:46.313 | │    73 │   │   app="main:create_app",                                         │
+2026-07-15 06:27:46.313 | │    74 │   │   host=settings.SERVER_HOST,                                     │
+2026-07-15 06:27:46.313 | │    75 │   │   port=settings.SERVER_PORT,                                     │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /usr/local/lib/python3.12/site-packages/uvicorn/main.py:620 in run           │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │   617 │   │   │   sock = config.bind_socket()                                │
+2026-07-15 06:27:46.313 | │   618 │   │   │   Multiprocess(config, target=server.run,                    │
+2026-07-15 06:27:46.313 | │       sockets=[sock]).run()                                                  │
+2026-07-15 06:27:46.313 | │   619 │   │   else:                                                          │
+2026-07-15 06:27:46.313 | │ ❱ 620 │   │   │   server.run()                                               │
+2026-07-15 06:27:46.313 | │   621 │   except KeyboardInterrupt:  # pragma: full coverage                 │
+2026-07-15 06:27:46.313 | │   622 │   │   pass                                                           │
+2026-07-15 06:27:46.313 | │   623 │   finally:                                                           │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:75 in run          │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    72 │   │   return self.config.limit_max_requests + random.randint(0,      │
+2026-07-15 06:27:46.313 | │       self.config.limit_max_requests_jitter)                                 │
+2026-07-15 06:27:46.313 | │    73 │                                                                      │
+2026-07-15 06:27:46.313 | │    74 │   def run(self, sockets: list[socket.socket] | None = None) -> None: │
+2026-07-15 06:27:46.313 | │ ❱  75 │   │   return asyncio_run(self.serve(sockets=sockets),                │
+2026-07-15 06:27:46.313 | │       loop_factory=self.config.get_loop_factory())                           │
+2026-07-15 06:27:46.313 | │    76 │                                                                      │
+2026-07-15 06:27:46.313 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:46.313 | │       -> None:                                                               │
+2026-07-15 06:27:46.313 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /usr/local/lib/python3.12/asyncio/runners.py:195 in run                      │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │   192 │   │   │   "asyncio.run() cannot be called from a running event       │
+2026-07-15 06:27:46.313 | │       loop")                                                                 │
+2026-07-15 06:27:46.313 | │   193 │                                                                      │
+2026-07-15 06:27:46.313 | │   194 │   with Runner(debug=debug, loop_factory=loop_factory) as runner:     │
+2026-07-15 06:27:46.313 | │ ❱ 195 │   │   return runner.run(main)                                        │
+2026-07-15 06:27:46.313 | │   196                                                                        │
+2026-07-15 06:27:46.313 | │   197                                                                        │
+2026-07-15 06:27:46.313 | │   198 def _cancel_all_tasks(loop):                                           │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /usr/local/lib/python3.12/asyncio/runners.py:118 in run                      │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │   115 │   │                                                                  │
+2026-07-15 06:27:46.313 | │   116 │   │   self._interrupt_count = 0                                      │
+2026-07-15 06:27:46.313 | │   117 │   │   try:                                                           │
+2026-07-15 06:27:46.313 | │ ❱ 118 │   │   │   return self._loop.run_until_complete(task)                 │
+2026-07-15 06:27:46.313 | │   119 │   │   except exceptions.CancelledError:                              │
+2026-07-15 06:27:46.313 | │   120 │   │   │   if self._interrupt_count > 0:                              │
+2026-07-15 06:27:46.313 | │   121 │   │   │   │   uncancel = getattr(task, "uncancel", None)             │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /usr/local/lib/python3.12/asyncio/base_events.py:691 in run_until_complete   │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    688 │   │   if not future.done():                                         │
+2026-07-15 06:27:46.313 | │    689 │   │   │   raise RuntimeError('Event loop stopped before Future      │
+2026-07-15 06:27:46.313 | │        completed.')                                                          │
+2026-07-15 06:27:46.313 | │    690 │   │                                                                 │
+2026-07-15 06:27:46.313 | │ ❱  691 │   │   return future.result()                                        │
+2026-07-15 06:27:46.313 | │    692 │                                                                     │
+2026-07-15 06:27:46.313 | │    693 │   def stop(self):                                                   │
+2026-07-15 06:27:46.313 | │    694 │   │   """Stop running the event loop.                               │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:79 in serve        │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    76 │                                                                      │
+2026-07-15 06:27:46.313 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:46.313 | │       -> None:                                                               │
+2026-07-15 06:27:46.313 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:46.313 | │ ❱  79 │   │   │   await self._serve(sockets)                                 │
+2026-07-15 06:27:46.313 | │    80 │                                                                      │
+2026-07-15 06:27:46.313 | │    81 │   async def _serve(self, sockets: list[socket.socket] | None = None) │
+2026-07-15 06:27:46.313 | │       -> None:                                                               │
+2026-07-15 06:27:46.313 | │    82 │   │   process_id = os.getpid()                                       │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:86 in _serve       │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    83 │   │                                                                  │
+2026-07-15 06:27:46.313 | │    84 │   │   config = self.config                                           │
+2026-07-15 06:27:46.313 | │    85 │   │   if not config.loaded:                                          │
+2026-07-15 06:27:46.313 | │ ❱  86 │   │   │   config.load()                                              │
+2026-07-15 06:27:46.313 | │    87 │   │                                                                  │
+2026-07-15 06:27:46.313 | │    88 │   │   self.lifespan = config.lifespan_class(config)                  │
+2026-07-15 06:27:46.313 | │    89                                                                        │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /usr/local/lib/python3.12/site-packages/uvicorn/config.py:484 in load        │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │   481 │   │   self.loaded_app = self.load_app()                              │
+2026-07-15 06:27:46.313 | │   482 │   │                                                                  │
+2026-07-15 06:27:46.313 | │   483 │   │   try:                                                           │
+2026-07-15 06:27:46.313 | │ ❱ 484 │   │   │   self.loaded_app = self.loaded_app()                        │
+2026-07-15 06:27:46.313 | │   485 │   │   except TypeError as exc:                                       │
+2026-07-15 06:27:46.313 | │   486 │   │   │   if self.factory:                                           │
+2026-07-15 06:27:46.313 | │   487 │   │   │   │   logger.error("Error loading ASGI app factory: %s",     │
+2026-07-15 06:27:46.313 | │       exc)                                                                   │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/main.py:26 in create_app                                               │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    23 │   返回:                                                              │
+2026-07-15 06:27:46.313 | │    24 │   - FastAPI: 已配置生命周期的应用对象。                              │
+2026-07-15 06:27:46.313 | │    25 │   """                                                                │
+2026-07-15 06:27:46.313 | │ ❱  26 │   from app.init_app import lifespan, register_exceptions,            │
+2026-07-15 06:27:46.313 | │       register_files, register_middlewares, register_routers, reset_api_docs │
+2026-07-15 06:27:46.313 | │    27 │   # 创建FastAPI应用                                                  │
+2026-07-15 06:27:46.313 | │    28 │   app = FastAPI(**settings.FASTAPI_CONFIG, lifespan=lifespan)        │
+2026-07-15 06:27:46.313 | │    29 │   # 注册异常处理器                                                   │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/init_app.py:18 in <module>                                         │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    15 from .core.exceptions import handle_exception                          │
+2026-07-15 06:27:46.313 | │    16 from .core.http_limit import http_limit_callback, ws_limit_callback    │
+2026-07-15 06:27:46.313 | │    17 from .core.logger import logger                                        │
+2026-07-15 06:27:46.313 | │ ❱  18 from .scripts.initialize import InitializeData                         │
+2026-07-15 06:27:46.313 | │    19 from .utils.common_util import import_module, import_modules_async     │
+2026-07-15 06:27:46.313 | │    20 from .utils.console import console_end, console_start                  │
+2026-07-15 06:27:46.313 | │    21                                                                        │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/scripts/initialize.py:17 in <module>                               │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    14 from sqlalchemy import func, select                                    │
+2026-07-15 06:27:46.313 | │    15 from sqlalchemy.ext.asyncio import AsyncSession                        │
+2026-07-15 06:27:46.313 | │    16                                                                        │
+2026-07-15 06:27:46.313 | │ ❱  17 from app.api.v1.module_platform.email.model import EmailConfigModel,   │
+2026-07-15 06:27:46.313 | │       EmailTemplateModel                                                     │
+2026-07-15 06:27:46.313 | │    18 from app.api.v1.module_platform.invoice.model import InvoiceModel      │
+2026-07-15 06:27:46.313 | │    19 from app.api.v1.module_platform.menu.model import MenuModel            │
+2026-07-15 06:27:46.313 | │    20 from app.api.v1.module_platform.order.model import OrderModel,         │
+2026-07-15 06:27:46.313 | │       PaymentRecordModel, RefundModel                                        │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/api/v1/module_platform/__init__.py:4 in <module>                   │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    1 from fastapi import APIRouter                                           │
+2026-07-15 06:27:46.313 | │    2                                                                         │
+2026-07-15 06:27:46.313 | │    3 from app.api.v1.module_platform.email.controller import EmailRouter     │
+2026-07-15 06:27:46.313 | │ ❱  4 from app.api.v1.module_platform.invoice.controller import               │
+2026-07-15 06:27:46.313 | │      PlatformInvoiceRouter, TenantInvoiceRouter                              │
+2026-07-15 06:27:46.313 | │    5 from app.api.v1.module_platform.menu.controller import MenuRouter       │
+2026-07-15 06:27:46.313 | │    6 from app.api.v1.module_platform.order.controller import (               │
+2026-07-15 06:27:46.313 | │    7 │   OrderRouter,                                                        │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/api/v1/module_platform/invoice/__init__.py:1 in <module>           │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ ❱ 1 from .controller import PlatformInvoiceRouter, TenantInvoiceRouter       │
+2026-07-15 06:27:46.313 | │   2                                                                          │
+2026-07-15 06:27:46.313 | │   3 __all__ = ["PlatformInvoiceRouter", "TenantInvoiceRouter"]               │
+2026-07-15 06:27:46.313 | │   4                                                                          │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/api/v1/module_platform/invoice/controller.py:19 in <module>        │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    16 │   InvoiceQueryParam,                                                 │
+2026-07-15 06:27:46.313 | │    17 │   InvoiceVoidSchema,                                                 │
+2026-07-15 06:27:46.313 | │    18 )                                                                      │
+2026-07-15 06:27:46.313 | │ ❱  19 from .service import InvoicePlatformService, InvoiceTenantService      │
+2026-07-15 06:27:46.313 | │    20                                                                        │
+2026-07-15 06:27:46.313 | │    21 TenantInvoiceRouter = APIRouter(prefix="/tenant/invoice",              │
+2026-07-15 06:27:46.313 | │       route_class=OperationLogRoute, tags=["平台管理", "发票管理"])          │
+2026-07-15 06:27:46.313 | │    22                                                                        │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/api/v1/module_platform/invoice/service.py:5 in <module>            │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │     2 import random                                                          │
+2026-07-15 06:27:46.313 | │     3 from datetime import date, datetime, timedelta                         │
+2026-07-15 06:27:46.313 | │     4                                                                        │
+2026-07-15 06:27:46.313 | │ ❱   5 from app.api.v1.module_platform.order.crud import OrderCRUD            │
+2026-07-15 06:27:46.313 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:46.313 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:46.313 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/api/v1/module_platform/order/__init__.py:1 in <module>             │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ ❱ 1 from .controller import OrderRouter, PaymentRouter, RefundRouter,        │
+2026-07-15 06:27:46.313 | │     TenantOrderRouter                                                        │
+2026-07-15 06:27:46.313 | │   2                                                                          │
+2026-07-15 06:27:46.313 | │   3 __all__ = ["OrderRouter", "PaymentRouter", "RefundRouter",               │
+2026-07-15 06:27:46.313 | │     "TenantOrderRouter"]                                                     │
+2026-07-15 06:27:46.313 | │   4                                                                          │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/api/v1/module_platform/order/controller.py:28 in <module>          │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │    25 │   RefundOutSchema,                                                   │
+2026-07-15 06:27:46.313 | │    26 │   RefundReviewSchema,                                                │
+2026-07-15 06:27:46.313 | │    27 )                                                                      │
+2026-07-15 06:27:46.313 | │ ❱  28 from .service import OrderService, PaymentService, RefundService       │
+2026-07-15 06:27:46.313 | │    29                                                                        │
+2026-07-15 06:27:46.313 | │    30 OrderRouter = APIRouter(route_class=OperationLogRoute,                 │
+2026-07-15 06:27:46.313 | │       prefix="/order", tags=["平台管理", "订单管理"])                        │
+2026-07-15 06:27:46.313 | │    31 PaymentRouter = APIRouter(route_class=OperationLogRoute,               │
+2026-07-15 06:27:46.313 | │       prefix="/payment", tags=["平台管理", "支付管理"])                      │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/api/v1/module_platform/order/service.py:9 in <module>              │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:46.313 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:46.313 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:46.313 | │ ❱   9 from app.utils.payment import create_payment_gateway                   │
+2026-07-15 06:27:46.313 | │    10                                                                        │
+2026-07-15 06:27:46.313 | │    11 from .crud import OrderCRUD, PaymentRecordCRUD, RefundCRUD             │
+2026-07-15 06:27:46.313 | │    12 from .model import OrderModel                                          │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │ /home/app/utils/payment.py:10 in <module>                                    │
+2026-07-15 06:27:46.313 | │                                                                              │
+2026-07-15 06:27:46.313 | │     7 from typing import Any                                                 │
+2026-07-15 06:27:46.313 | │     8 from urllib.parse import urlencode                                     │
+2026-07-15 06:27:46.313 | │     9                                                                        │
+2026-07-15 06:27:46.313 | │ ❱  10 from cryptography.hazmat.primitives import hashes, serialization       │
+2026-07-15 06:27:46.313 | │    11 from cryptography.hazmat.primitives.asymmetric import padding, rsa     │
+2026-07-15 06:27:46.313 | │    12                                                                        │
+2026-07-15 06:27:46.313 | │    13 from app.config.setting import settings                                │
+2026-07-15 06:27:46.313 | ╰──────────────────────────────────────────────────────────────────────────────╯
+2026-07-15 06:27:46.313 | ModuleNotFoundError: No module named 'cryptography'
+2026-07-15 06:27:47.960 | MySaaS 服务启动
+2026-07-15 06:27:47.962 | 2026-07-15 06:27:47.962 | INFO     | __main__:run:69 - 🚀 当前运行环境: prod
+2026-07-15 06:27:47.962 | ▗▄▄▄▖ ▗▖  ▗▖▗▄▄▄▖ ▗▄▄▖  ▗▄▄▖ ▗▄▄▄▖
+2026-07-15 06:27:47.962 | ▐▌   ▐▛▚▖▐▌  █  ▐▌ ▐▌▐▌     █  
+2026-07-15 06:27:47.962 | ▐▛▀▀▘▐▌ ▝▜▌  █  ▐▛▀▜▌ ▝▀▚▖  █  
+2026-07-15 06:27:47.962 | ▐▙▄▄▖▐▌  ▐▌▗▄█▄▖▐▌ ▐▌▗▄▄▞▘  █  
+2026-07-15 06:27:47.962 | 
+2026-07-15 06:27:47.966 | 2026-07-15 06:27:47.966 | DEBUG    | logging:callHandlers:1762 - Using selector: EpollSelector
+2026-07-15 06:27:48.793 | ╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+2026-07-15 06:27:48.793 | │ /home/main.py:72 in run                                                      │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    69 │   logger.info(worship(env.value))                                    │
+2026-07-15 06:27:48.793 | │    70 │                                                                      │
+2026-07-15 06:27:48.793 | │    71 │   # 启动uvicorn服务                                                  │
+2026-07-15 06:27:48.793 | │ ❱  72 │   uvicorn.run(                                                       │
+2026-07-15 06:27:48.793 | │    73 │   │   app="main:create_app",                                         │
+2026-07-15 06:27:48.793 | │    74 │   │   host=settings.SERVER_HOST,                                     │
+2026-07-15 06:27:48.793 | │    75 │   │   port=settings.SERVER_PORT,                                     │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /usr/local/lib/python3.12/site-packages/uvicorn/main.py:620 in run           │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │   617 │   │   │   sock = config.bind_socket()                                │
+2026-07-15 06:27:48.793 | │   618 │   │   │   Multiprocess(config, target=server.run,                    │
+2026-07-15 06:27:48.793 | │       sockets=[sock]).run()                                                  │
+2026-07-15 06:27:48.793 | │   619 │   │   else:                                                          │
+2026-07-15 06:27:48.793 | │ ❱ 620 │   │   │   server.run()                                               │
+2026-07-15 06:27:48.793 | │   621 │   except KeyboardInterrupt:  # pragma: full coverage                 │
+2026-07-15 06:27:48.793 | │   622 │   │   pass                                                           │
+2026-07-15 06:27:48.793 | │   623 │   finally:                                                           │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:75 in run          │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    72 │   │   return self.config.limit_max_requests + random.randint(0,      │
+2026-07-15 06:27:48.793 | │       self.config.limit_max_requests_jitter)                                 │
+2026-07-15 06:27:48.793 | │    73 │                                                                      │
+2026-07-15 06:27:48.793 | │    74 │   def run(self, sockets: list[socket.socket] | None = None) -> None: │
+2026-07-15 06:27:48.793 | │ ❱  75 │   │   return asyncio_run(self.serve(sockets=sockets),                │
+2026-07-15 06:27:48.793 | │       loop_factory=self.config.get_loop_factory())                           │
+2026-07-15 06:27:48.793 | │    76 │                                                                      │
+2026-07-15 06:27:48.793 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:48.793 | │       -> None:                                                               │
+2026-07-15 06:27:48.793 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /usr/local/lib/python3.12/asyncio/runners.py:195 in run                      │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │   192 │   │   │   "asyncio.run() cannot be called from a running event       │
+2026-07-15 06:27:48.793 | │       loop")                                                                 │
+2026-07-15 06:27:48.793 | │   193 │                                                                      │
+2026-07-15 06:27:48.793 | │   194 │   with Runner(debug=debug, loop_factory=loop_factory) as runner:     │
+2026-07-15 06:27:48.793 | │ ❱ 195 │   │   return runner.run(main)                                        │
+2026-07-15 06:27:48.793 | │   196                                                                        │
+2026-07-15 06:27:48.793 | │   197                                                                        │
+2026-07-15 06:27:48.793 | │   198 def _cancel_all_tasks(loop):                                           │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /usr/local/lib/python3.12/asyncio/runners.py:118 in run                      │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │   115 │   │                                                                  │
+2026-07-15 06:27:48.793 | │   116 │   │   self._interrupt_count = 0                                      │
+2026-07-15 06:27:48.793 | │   117 │   │   try:                                                           │
+2026-07-15 06:27:48.793 | │ ❱ 118 │   │   │   return self._loop.run_until_complete(task)                 │
+2026-07-15 06:27:48.793 | │   119 │   │   except exceptions.CancelledError:                              │
+2026-07-15 06:27:48.793 | │   120 │   │   │   if self._interrupt_count > 0:                              │
+2026-07-15 06:27:48.793 | │   121 │   │   │   │   uncancel = getattr(task, "uncancel", None)             │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /usr/local/lib/python3.12/asyncio/base_events.py:691 in run_until_complete   │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    688 │   │   if not future.done():                                         │
+2026-07-15 06:27:48.793 | │    689 │   │   │   raise RuntimeError('Event loop stopped before Future      │
+2026-07-15 06:27:48.793 | │        completed.')                                                          │
+2026-07-15 06:27:48.793 | │    690 │   │                                                                 │
+2026-07-15 06:27:48.793 | │ ❱  691 │   │   return future.result()                                        │
+2026-07-15 06:27:48.793 | │    692 │                                                                     │
+2026-07-15 06:27:48.793 | │    693 │   def stop(self):                                                   │
+2026-07-15 06:27:48.793 | │    694 │   │   """Stop running the event loop.                               │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:79 in serve        │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    76 │                                                                      │
+2026-07-15 06:27:48.793 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:48.793 | │       -> None:                                                               │
+2026-07-15 06:27:48.793 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:48.793 | │ ❱  79 │   │   │   await self._serve(sockets)                                 │
+2026-07-15 06:27:48.793 | │    80 │                                                                      │
+2026-07-15 06:27:48.793 | │    81 │   async def _serve(self, sockets: list[socket.socket] | None = None) │
+2026-07-15 06:27:48.793 | │       -> None:                                                               │
+2026-07-15 06:27:48.793 | │    82 │   │   process_id = os.getpid()                                       │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:86 in _serve       │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    83 │   │                                                                  │
+2026-07-15 06:27:48.793 | │    84 │   │   config = self.config                                           │
+2026-07-15 06:27:48.793 | │    85 │   │   if not config.loaded:                                          │
+2026-07-15 06:27:48.793 | │ ❱  86 │   │   │   config.load()                                              │
+2026-07-15 06:27:48.793 | │    87 │   │                                                                  │
+2026-07-15 06:27:48.793 | │    88 │   │   self.lifespan = config.lifespan_class(config)                  │
+2026-07-15 06:27:48.793 | │    89                                                                        │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /usr/local/lib/python3.12/site-packages/uvicorn/config.py:484 in load        │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │   481 │   │   self.loaded_app = self.load_app()                              │
+2026-07-15 06:27:48.793 | │   482 │   │                                                                  │
+2026-07-15 06:27:48.793 | │   483 │   │   try:                                                           │
+2026-07-15 06:27:48.793 | │ ❱ 484 │   │   │   self.loaded_app = self.loaded_app()                        │
+2026-07-15 06:27:48.793 | │   485 │   │   except TypeError as exc:                                       │
+2026-07-15 06:27:48.793 | │   486 │   │   │   if self.factory:                                           │
+2026-07-15 06:27:48.793 | │   487 │   │   │   │   logger.error("Error loading ASGI app factory: %s",     │
+2026-07-15 06:27:48.793 | │       exc)                                                                   │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /home/main.py:26 in create_app                                               │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    23 │   返回:                                                              │
+2026-07-15 06:27:48.793 | │    24 │   - FastAPI: 已配置生命周期的应用对象。                              │
+2026-07-15 06:27:48.793 | │    25 │   """                                                                │
+2026-07-15 06:27:48.793 | │ ❱  26 │   from app.init_app import lifespan, register_exceptions,            │
+2026-07-15 06:27:48.793 | │       register_files, register_middlewares, register_routers, reset_api_docs │
+2026-07-15 06:27:48.793 | │    27 │   # 创建FastAPI应用                                                  │
+2026-07-15 06:27:48.793 | │    28 │   app = FastAPI(**settings.FASTAPI_CONFIG, lifespan=lifespan)        │
+2026-07-15 06:27:48.793 | │    29 │   # 注册异常处理器                                                   │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /home/app/init_app.py:18 in <module>                                         │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    15 from .core.exceptions import handle_exception                          │
+2026-07-15 06:27:48.793 | │    16 from .core.http_limit import http_limit_callback, ws_limit_callback    │
+2026-07-15 06:27:48.793 | │    17 from .core.logger import logger                                        │
+2026-07-15 06:27:48.793 | │ ❱  18 from .scripts.initialize import InitializeData                         │
+2026-07-15 06:27:48.793 | │    19 from .utils.common_util import import_module, import_modules_async     │
+2026-07-15 06:27:48.793 | │    20 from .utils.console import console_end, console_start                  │
+2026-07-15 06:27:48.793 | │    21                                                                        │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /home/app/scripts/initialize.py:17 in <module>                               │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    14 from sqlalchemy import func, select                                    │
+2026-07-15 06:27:48.793 | │    15 from sqlalchemy.ext.asyncio import AsyncSession                        │
+2026-07-15 06:27:48.793 | │    16                                                                        │
+2026-07-15 06:27:48.793 | │ ❱  17 from app.api.v1.module_platform.email.model import EmailConfigModel,   │
+2026-07-15 06:27:48.793 | │       EmailTemplateModel                                                     │
+2026-07-15 06:27:48.793 | │    18 from app.api.v1.module_platform.invoice.model import InvoiceModel      │
+2026-07-15 06:27:48.793 | │    19 from app.api.v1.module_platform.menu.model import MenuModel            │
+2026-07-15 06:27:48.793 | │    20 from app.api.v1.module_platform.order.model import OrderModel,         │
+2026-07-15 06:27:48.793 | │       PaymentRecordModel, RefundModel                                        │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /home/app/api/v1/module_platform/__init__.py:4 in <module>                   │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    1 from fastapi import APIRouter                                           │
+2026-07-15 06:27:48.793 | │    2                                                                         │
+2026-07-15 06:27:48.793 | │    3 from app.api.v1.module_platform.email.controller import EmailRouter     │
+2026-07-15 06:27:48.793 | │ ❱  4 from app.api.v1.module_platform.invoice.controller import               │
+2026-07-15 06:27:48.793 | │      PlatformInvoiceRouter, TenantInvoiceRouter                              │
+2026-07-15 06:27:48.793 | │    5 from app.api.v1.module_platform.menu.controller import MenuRouter       │
+2026-07-15 06:27:48.793 | │    6 from app.api.v1.module_platform.order.controller import (               │
+2026-07-15 06:27:48.793 | │    7 │   OrderRouter,                                                        │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /home/app/api/v1/module_platform/invoice/__init__.py:1 in <module>           │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ ❱ 1 from .controller import PlatformInvoiceRouter, TenantInvoiceRouter       │
+2026-07-15 06:27:48.793 | │   2                                                                          │
+2026-07-15 06:27:48.793 | │   3 __all__ = ["PlatformInvoiceRouter", "TenantInvoiceRouter"]               │
+2026-07-15 06:27:48.793 | │   4                                                                          │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /home/app/api/v1/module_platform/invoice/controller.py:19 in <module>        │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │    16 │   InvoiceQueryParam,                                                 │
+2026-07-15 06:27:48.793 | │    17 │   InvoiceVoidSchema,                                                 │
+2026-07-15 06:27:48.793 | │    18 )                                                                      │
+2026-07-15 06:27:48.793 | │ ❱  19 from .service import InvoicePlatformService, InvoiceTenantService      │
+2026-07-15 06:27:48.793 | │    20                                                                        │
+2026-07-15 06:27:48.793 | │    21 TenantInvoiceRouter = APIRouter(prefix="/tenant/invoice",              │
+2026-07-15 06:27:48.793 | │       route_class=OperationLogRoute, tags=["平台管理", "发票管理"])          │
+2026-07-15 06:27:48.793 | │    22                                                                        │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.793 | │ /home/app/api/v1/module_platform/invoice/service.py:5 in <module>            │
+2026-07-15 06:27:48.793 | │                                                                              │
+2026-07-15 06:27:48.794 | │     2 import random                                                          │
+2026-07-15 06:27:48.794 | │     3 from datetime import date, datetime, timedelta                         │
+2026-07-15 06:27:48.794 | │     4                                                                        │
+2026-07-15 06:27:48.794 | │ ❱   5 from app.api.v1.module_platform.order.crud import OrderCRUD            │
+2026-07-15 06:27:48.794 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:48.794 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:48.794 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:48.794 | │                                                                              │
+2026-07-15 06:27:48.794 | │ /home/app/api/v1/module_platform/order/__init__.py:1 in <module>             │
+2026-07-15 06:27:48.794 | │                                                                              │
+2026-07-15 06:27:48.794 | │ ❱ 1 from .controller import OrderRouter, PaymentRouter, RefundRouter,        │
+2026-07-15 06:27:48.794 | │     TenantOrderRouter                                                        │
+2026-07-15 06:27:48.794 | │   2                                                                          │
+2026-07-15 06:27:48.794 | │   3 __all__ = ["OrderRouter", "PaymentRouter", "RefundRouter",               │
+2026-07-15 06:27:48.794 | │     "TenantOrderRouter"]                                                     │
+2026-07-15 06:27:48.794 | │   4                                                                          │
+2026-07-15 06:27:48.794 | │                                                                              │
+2026-07-15 06:27:48.794 | │ /home/app/api/v1/module_platform/order/controller.py:28 in <module>          │
+2026-07-15 06:27:48.794 | │                                                                              │
+2026-07-15 06:27:48.794 | │    25 │   RefundOutSchema,                                                   │
+2026-07-15 06:27:48.794 | │    26 │   RefundReviewSchema,                                                │
+2026-07-15 06:27:48.794 | │    27 )                                                                      │
+2026-07-15 06:27:48.794 | │ ❱  28 from .service import OrderService, PaymentService, RefundService       │
+2026-07-15 06:27:48.794 | │    29                                                                        │
+2026-07-15 06:27:48.794 | │    30 OrderRouter = APIRouter(route_class=OperationLogRoute,                 │
+2026-07-15 06:27:48.794 | │       prefix="/order", tags=["平台管理", "订单管理"])                        │
+2026-07-15 06:27:48.794 | │    31 PaymentRouter = APIRouter(route_class=OperationLogRoute,               │
+2026-07-15 06:27:48.794 | │       prefix="/payment", tags=["平台管理", "支付管理"])                      │
+2026-07-15 06:27:48.794 | │                                                                              │
+2026-07-15 06:27:48.794 | │ /home/app/api/v1/module_platform/order/service.py:9 in <module>              │
+2026-07-15 06:27:48.794 | │                                                                              │
+2026-07-15 06:27:48.794 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:48.794 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:48.794 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:48.794 | │ ❱   9 from app.utils.payment import create_payment_gateway                   │
+2026-07-15 06:27:48.794 | │    10                                                                        │
+2026-07-15 06:27:48.794 | │    11 from .crud import OrderCRUD, PaymentRecordCRUD, RefundCRUD             │
+2026-07-15 06:27:48.794 | │    12 from .model import OrderModel                                          │
+2026-07-15 06:27:48.794 | │                                                                              │
+2026-07-15 06:27:48.794 | │ /home/app/utils/payment.py:10 in <module>                                    │
+2026-07-15 06:27:48.794 | │                                                                              │
+2026-07-15 06:27:48.794 | │     7 from typing import Any                                                 │
+2026-07-15 06:27:48.794 | │     8 from urllib.parse import urlencode                                     │
+2026-07-15 06:27:48.794 | │     9                                                                        │
+2026-07-15 06:27:48.794 | │ ❱  10 from cryptography.hazmat.primitives import hashes, serialization       │
+2026-07-15 06:27:48.794 | │    11 from cryptography.hazmat.primitives.asymmetric import padding, rsa     │
+2026-07-15 06:27:48.794 | │    12                                                                        │
+2026-07-15 06:27:48.794 | │    13 from app.config.setting import settings                                │
+2026-07-15 06:27:48.794 | ╰──────────────────────────────────────────────────────────────────────────────╯
+2026-07-15 06:27:48.794 | ModuleNotFoundError: No module named 'cryptography'
+2026-07-15 06:27:51.190 | MySaaS 服务启动
+2026-07-15 06:27:51.192 | 2026-07-15 06:27:51.192 | INFO     | __main__:run:69 - 🚀 当前运行环境: prod
+2026-07-15 06:27:51.192 | ▗▄▄▄▖ ▗▖  ▗▖▗▄▄▄▖ ▗▄▄▖  ▗▄▄▖ ▗▄▄▄▖
+2026-07-15 06:27:51.192 | ▐▌   ▐▛▚▖▐▌  █  ▐▌ ▐▌▐▌     █  
+2026-07-15 06:27:51.192 | ▐▛▀▀▘▐▌ ▝▜▌  █  ▐▛▀▜▌ ▝▀▚▖  █  
+2026-07-15 06:27:51.192 | ▐▙▄▄▖▐▌  ▐▌▗▄█▄▖▐▌ ▐▌▗▄▄▞▘  █  
+2026-07-15 06:27:51.192 | 
+2026-07-15 06:27:51.197 | 2026-07-15 06:27:51.197 | DEBUG    | logging:callHandlers:1762 - Using selector: EpollSelector
+2026-07-15 06:27:51.966 | ╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+2026-07-15 06:27:51.966 | │ /home/main.py:72 in run                                                      │
+2026-07-15 06:27:51.966 | │                                                                              │
+2026-07-15 06:27:51.966 | │    69 │   logger.info(worship(env.value))                                    │
+2026-07-15 06:27:51.966 | │    70 │                                                                      │
+2026-07-15 06:27:51.966 | │    71 │   # 启动uvicorn服务                                                  │
+2026-07-15 06:27:51.966 | │ ❱  72 │   uvicorn.run(                                                       │
+2026-07-15 06:27:51.966 | │    73 │   │   app="main:create_app",                                         │
+2026-07-15 06:27:51.966 | │    74 │   │   host=settings.SERVER_HOST,                                     │
+2026-07-15 06:27:51.966 | │    75 │   │   port=settings.SERVER_PORT,                                     │
+2026-07-15 06:27:51.966 | │                                                                              │
+2026-07-15 06:27:51.966 | │ /usr/local/lib/python3.12/site-packages/uvicorn/main.py:620 in run           │
+2026-07-15 06:27:51.966 | │                                                                              │
+2026-07-15 06:27:51.966 | │   617 │   │   │   sock = config.bind_socket()                                │
+2026-07-15 06:27:51.966 | │   618 │   │   │   Multiprocess(config, target=server.run,                    │
+2026-07-15 06:27:51.966 | │       sockets=[sock]).run()                                                  │
+2026-07-15 06:27:51.966 | │   619 │   │   else:                                                          │
+2026-07-15 06:27:51.966 | │ ❱ 620 │   │   │   server.run()                                               │
+2026-07-15 06:27:51.966 | │   621 │   except KeyboardInterrupt:  # pragma: full coverage                 │
+2026-07-15 06:27:51.966 | │   622 │   │   pass                                                           │
+2026-07-15 06:27:51.966 | │   623 │   finally:                                                           │
+2026-07-15 06:27:51.966 | │                                                                              │
+2026-07-15 06:27:51.966 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:75 in run          │
+2026-07-15 06:27:51.966 | │                                                                              │
+2026-07-15 06:27:51.966 | │    72 │   │   return self.config.limit_max_requests + random.randint(0,      │
+2026-07-15 06:27:51.966 | │       self.config.limit_max_requests_jitter)                                 │
+2026-07-15 06:27:51.967 | │    73 │                                                                      │
+2026-07-15 06:27:51.967 | │    74 │   def run(self, sockets: list[socket.socket] | None = None) -> None: │
+2026-07-15 06:27:51.967 | │ ❱  75 │   │   return asyncio_run(self.serve(sockets=sockets),                │
+2026-07-15 06:27:51.967 | │       loop_factory=self.config.get_loop_factory())                           │
+2026-07-15 06:27:51.967 | │    76 │                                                                      │
+2026-07-15 06:27:51.967 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:51.967 | │       -> None:                                                               │
+2026-07-15 06:27:51.967 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /usr/local/lib/python3.12/asyncio/runners.py:195 in run                      │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │   192 │   │   │   "asyncio.run() cannot be called from a running event       │
+2026-07-15 06:27:51.967 | │       loop")                                                                 │
+2026-07-15 06:27:51.967 | │   193 │                                                                      │
+2026-07-15 06:27:51.967 | │   194 │   with Runner(debug=debug, loop_factory=loop_factory) as runner:     │
+2026-07-15 06:27:51.967 | │ ❱ 195 │   │   return runner.run(main)                                        │
+2026-07-15 06:27:51.967 | │   196                                                                        │
+2026-07-15 06:27:51.967 | │   197                                                                        │
+2026-07-15 06:27:51.967 | │   198 def _cancel_all_tasks(loop):                                           │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /usr/local/lib/python3.12/asyncio/runners.py:118 in run                      │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │   115 │   │                                                                  │
+2026-07-15 06:27:51.967 | │   116 │   │   self._interrupt_count = 0                                      │
+2026-07-15 06:27:51.967 | │   117 │   │   try:                                                           │
+2026-07-15 06:27:51.967 | │ ❱ 118 │   │   │   return self._loop.run_until_complete(task)                 │
+2026-07-15 06:27:51.967 | │   119 │   │   except exceptions.CancelledError:                              │
+2026-07-15 06:27:51.967 | │   120 │   │   │   if self._interrupt_count > 0:                              │
+2026-07-15 06:27:51.967 | │   121 │   │   │   │   uncancel = getattr(task, "uncancel", None)             │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /usr/local/lib/python3.12/asyncio/base_events.py:691 in run_until_complete   │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │    688 │   │   if not future.done():                                         │
+2026-07-15 06:27:51.967 | │    689 │   │   │   raise RuntimeError('Event loop stopped before Future      │
+2026-07-15 06:27:51.967 | │        completed.')                                                          │
+2026-07-15 06:27:51.967 | │    690 │   │                                                                 │
+2026-07-15 06:27:51.967 | │ ❱  691 │   │   return future.result()                                        │
+2026-07-15 06:27:51.967 | │    692 │                                                                     │
+2026-07-15 06:27:51.967 | │    693 │   def stop(self):                                                   │
+2026-07-15 06:27:51.967 | │    694 │   │   """Stop running the event loop.                               │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:79 in serve        │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │    76 │                                                                      │
+2026-07-15 06:27:51.967 | │    77 │   async def serve(self, sockets: list[socket.socket] | None = None)  │
+2026-07-15 06:27:51.967 | │       -> None:                                                               │
+2026-07-15 06:27:51.967 | │    78 │   │   with self.capture_signals():                                   │
+2026-07-15 06:27:51.967 | │ ❱  79 │   │   │   await self._serve(sockets)                                 │
+2026-07-15 06:27:51.967 | │    80 │                                                                      │
+2026-07-15 06:27:51.967 | │    81 │   async def _serve(self, sockets: list[socket.socket] | None = None) │
+2026-07-15 06:27:51.967 | │       -> None:                                                               │
+2026-07-15 06:27:51.967 | │    82 │   │   process_id = os.getpid()                                       │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /usr/local/lib/python3.12/site-packages/uvicorn/server.py:86 in _serve       │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │    83 │   │                                                                  │
+2026-07-15 06:27:51.967 | │    84 │   │   config = self.config                                           │
+2026-07-15 06:27:51.967 | │    85 │   │   if not config.loaded:                                          │
+2026-07-15 06:27:51.967 | │ ❱  86 │   │   │   config.load()                                              │
+2026-07-15 06:27:51.967 | │    87 │   │                                                                  │
+2026-07-15 06:27:51.967 | │    88 │   │   self.lifespan = config.lifespan_class(config)                  │
+2026-07-15 06:27:51.967 | │    89                                                                        │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /usr/local/lib/python3.12/site-packages/uvicorn/config.py:484 in load        │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │   481 │   │   self.loaded_app = self.load_app()                              │
+2026-07-15 06:27:51.967 | │   482 │   │                                                                  │
+2026-07-15 06:27:51.967 | │   483 │   │   try:                                                           │
+2026-07-15 06:27:51.967 | │ ❱ 484 │   │   │   self.loaded_app = self.loaded_app()                        │
+2026-07-15 06:27:51.967 | │   485 │   │   except TypeError as exc:                                       │
+2026-07-15 06:27:51.967 | │   486 │   │   │   if self.factory:                                           │
+2026-07-15 06:27:51.967 | │   487 │   │   │   │   logger.error("Error loading ASGI app factory: %s",     │
+2026-07-15 06:27:51.967 | │       exc)                                                                   │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/main.py:26 in create_app                                               │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │    23 │   返回:                                                              │
+2026-07-15 06:27:51.967 | │    24 │   - FastAPI: 已配置生命周期的应用对象。                              │
+2026-07-15 06:27:51.967 | │    25 │   """                                                                │
+2026-07-15 06:27:51.967 | │ ❱  26 │   from app.init_app import lifespan, register_exceptions,            │
+2026-07-15 06:27:51.967 | │       register_files, register_middlewares, register_routers, reset_api_docs │
+2026-07-15 06:27:51.967 | │    27 │   # 创建FastAPI应用                                                  │
+2026-07-15 06:27:51.967 | │    28 │   app = FastAPI(**settings.FASTAPI_CONFIG, lifespan=lifespan)        │
+2026-07-15 06:27:51.967 | │    29 │   # 注册异常处理器                                                   │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/init_app.py:18 in <module>                                         │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │    15 from .core.exceptions import handle_exception                          │
+2026-07-15 06:27:51.967 | │    16 from .core.http_limit import http_limit_callback, ws_limit_callback    │
+2026-07-15 06:27:51.967 | │    17 from .core.logger import logger                                        │
+2026-07-15 06:27:51.967 | │ ❱  18 from .scripts.initialize import InitializeData                         │
+2026-07-15 06:27:51.967 | │    19 from .utils.common_util import import_module, import_modules_async     │
+2026-07-15 06:27:51.967 | │    20 from .utils.console import console_end, console_start                  │
+2026-07-15 06:27:51.967 | │    21                                                                        │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/scripts/initialize.py:17 in <module>                               │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │    14 from sqlalchemy import func, select                                    │
+2026-07-15 06:27:51.967 | │    15 from sqlalchemy.ext.asyncio import AsyncSession                        │
+2026-07-15 06:27:51.967 | │    16                                                                        │
+2026-07-15 06:27:51.967 | │ ❱  17 from app.api.v1.module_platform.email.model import EmailConfigModel,   │
+2026-07-15 06:27:51.967 | │       EmailTemplateModel                                                     │
+2026-07-15 06:27:51.967 | │    18 from app.api.v1.module_platform.invoice.model import InvoiceModel      │
+2026-07-15 06:27:51.967 | │    19 from app.api.v1.module_platform.menu.model import MenuModel            │
+2026-07-15 06:27:51.967 | │    20 from app.api.v1.module_platform.order.model import OrderModel,         │
+2026-07-15 06:27:51.967 | │       PaymentRecordModel, RefundModel                                        │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/api/v1/module_platform/__init__.py:4 in <module>                   │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │    1 from fastapi import APIRouter                                           │
+2026-07-15 06:27:51.967 | │    2                                                                         │
+2026-07-15 06:27:51.967 | │    3 from app.api.v1.module_platform.email.controller import EmailRouter     │
+2026-07-15 06:27:51.967 | │ ❱  4 from app.api.v1.module_platform.invoice.controller import               │
+2026-07-15 06:27:51.967 | │      PlatformInvoiceRouter, TenantInvoiceRouter                              │
+2026-07-15 06:27:51.967 | │    5 from app.api.v1.module_platform.menu.controller import MenuRouter       │
+2026-07-15 06:27:51.967 | │    6 from app.api.v1.module_platform.order.controller import (               │
+2026-07-15 06:27:51.967 | │    7 │   OrderRouter,                                                        │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/api/v1/module_platform/invoice/__init__.py:1 in <module>           │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ ❱ 1 from .controller import PlatformInvoiceRouter, TenantInvoiceRouter       │
+2026-07-15 06:27:51.967 | │   2                                                                          │
+2026-07-15 06:27:51.967 | │   3 __all__ = ["PlatformInvoiceRouter", "TenantInvoiceRouter"]               │
+2026-07-15 06:27:51.967 | │   4                                                                          │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/api/v1/module_platform/invoice/controller.py:19 in <module>        │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │    16 │   InvoiceQueryParam,                                                 │
+2026-07-15 06:27:51.967 | │    17 │   InvoiceVoidSchema,                                                 │
+2026-07-15 06:27:51.967 | │    18 )                                                                      │
+2026-07-15 06:27:51.967 | │ ❱  19 from .service import InvoicePlatformService, InvoiceTenantService      │
+2026-07-15 06:27:51.967 | │    20                                                                        │
+2026-07-15 06:27:51.967 | │    21 TenantInvoiceRouter = APIRouter(prefix="/tenant/invoice",              │
+2026-07-15 06:27:51.967 | │       route_class=OperationLogRoute, tags=["平台管理", "发票管理"])          │
+2026-07-15 06:27:51.967 | │    22                                                                        │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/api/v1/module_platform/invoice/service.py:5 in <module>            │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │     2 import random                                                          │
+2026-07-15 06:27:51.967 | │     3 from datetime import date, datetime, timedelta                         │
+2026-07-15 06:27:51.967 | │     4                                                                        │
+2026-07-15 06:27:51.967 | │ ❱   5 from app.api.v1.module_platform.order.crud import OrderCRUD            │
+2026-07-15 06:27:51.967 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:51.967 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:51.967 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/api/v1/module_platform/order/__init__.py:1 in <module>             │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ ❱ 1 from .controller import OrderRouter, PaymentRouter, RefundRouter,        │
+2026-07-15 06:27:51.967 | │     TenantOrderRouter                                                        │
+2026-07-15 06:27:51.967 | │   2                                                                          │
+2026-07-15 06:27:51.967 | │   3 __all__ = ["OrderRouter", "PaymentRouter", "RefundRouter",               │
+2026-07-15 06:27:51.967 | │     "TenantOrderRouter"]                                                     │
+2026-07-15 06:27:51.967 | │   4                                                                          │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/api/v1/module_platform/order/controller.py:28 in <module>          │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │    25 │   RefundOutSchema,                                                   │
+2026-07-15 06:27:51.967 | │    26 │   RefundReviewSchema,                                                │
+2026-07-15 06:27:51.967 | │    27 )                                                                      │
+2026-07-15 06:27:51.967 | │ ❱  28 from .service import OrderService, PaymentService, RefundService       │
+2026-07-15 06:27:51.967 | │    29                                                                        │
+2026-07-15 06:27:51.967 | │    30 OrderRouter = APIRouter(route_class=OperationLogRoute,                 │
+2026-07-15 06:27:51.967 | │       prefix="/order", tags=["平台管理", "订单管理"])                        │
+2026-07-15 06:27:51.967 | │    31 PaymentRouter = APIRouter(route_class=OperationLogRoute,               │
+2026-07-15 06:27:51.967 | │       prefix="/payment", tags=["平台管理", "支付管理"])                      │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/api/v1/module_platform/order/service.py:9 in <module>              │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │     6 from app.core.base_schema import AuthSchema                            │
+2026-07-15 06:27:51.967 | │     7 from app.core.exceptions import CustomException                        │
+2026-07-15 06:27:51.967 | │     8 from app.core.logger import logger                                     │
+2026-07-15 06:27:51.967 | │ ❱   9 from app.utils.payment import create_payment_gateway                   │
+2026-07-15 06:27:51.967 | │    10                                                                        │
+2026-07-15 06:27:51.967 | │    11 from .crud import OrderCRUD, PaymentRecordCRUD, RefundCRUD             │
+2026-07-15 06:27:51.967 | │    12 from .model import OrderModel                                          │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │ /home/app/utils/payment.py:10 in <module>                                    │
+2026-07-15 06:27:51.967 | │                                                                              │
+2026-07-15 06:27:51.967 | │     7 from typing import Any                                                 │
+2026-07-15 06:27:51.967 | │     8 from urllib.parse import urlencode                                     │
+2026-07-15 06:27:51.967 | │     9                                                                        │
+2026-07-15 06:27:51.967 | │ ❱  10 from cryptography.hazmat.primitives import hashes, serialization       │
+2026-07-15 06:27:51.967 | │    11 from cryptography.hazmat.primitives.asymmetric import padding, rsa     │
+2026-07-15 06:27:51.967 | │    12                                                                        │
+2026-07-15 06:27:51.967 | │    13 from app.config.setting import settings                                │
+2026-07-15 06:27:51.967 | ╰──────────────────────────────────────────────────────────────────────────────╯
+2026-07-15 06:27:51.967 | ModuleNotFoundError: No module named 'cryptography'
+2026-07-15 06:27:56.089 | MySaaS 服务启动
+2026-07-15 06:27:56.092 | 2026-07-15 06:27:56.092 | INFO     | __main__:run:69 - 🚀 当前运行环境: prod
+2026-07-15 06:27:56.092 | ▗▄▄▄▖ ▗▖  ▗▖▗▄▄▄▖ ▗▄▄▖  ▗▄▄▖ ▗▄▄▄▖
+2026-07-15 06:27:56.092 | ▐▌   ▐▛▚▖▐▌  █  ▐▌ ▐▌▐▌     █  
+2026-07-15 06:27:56.092 | ▐▛▀▀▘▐▌ ▝▜▌  █  ▐▛▀▜▌ ▝▀▚▖  █  
+2026-07-15 06:27:56.092 | ▐▙▄▄▖▐▌  ▐▌▗▄█▄▖▐▌ ▐▌▗▄▄▞▘  █  
+2026-07-15 06:27:56.092 | 
+2026-07-15 06:27:56.098 | 2026-07-15 06:27:56.098 | DEBUG    | logging:callHandlers:1762 - Using selector: EpollSelector

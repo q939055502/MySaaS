@@ -1,0 +1,236 @@
+backend/
+├── app/
+│   ├── __init__.py
+│   ├── main.py                          # 入口：装配 platform + tenant 两个子应用
+│   │
+│   ├── shared/                          # ① 共享层（真正跨平台跨租户的基础设施）
+│   │   ├── __init__.py
+│   ├── core/                            #    共享框架基底
+│   │   │   ├── database.py              # 引擎/会话工厂
+│   │   │   ├── schema_context.py        # PG Schema 切换上下文
+│   │   │   ├── redis_client.py
+│   │   │   ├── base_crud.py             # CRUD 基类
+│   │   │   ├── base_model.py            # 声明 PlatformBase / TenantBase
+│   │   │   ├── base_schema.py           # Pydantic 基类
+│   │   │   ├── logger.py
+│   │   │   └── exceptions.py
+│   │   ├── common/                      #    共享通用
+│   │   │   ├── constant.py
+│   │   │   ├── enums.py
+│   │   │   ├── request.py
+│   │   │   └── response.py
+│   │   ├── utils/                       #    共享工具
+│   │   │   ├── captcha_util.py
+│   │   │   ├── email_util.py
+│   │   │   ├── hash_util.py
+│   │   │   └── ...
+│   │   └── config/
+│   │       ├── setting.py
+│   │       └── path_conf.py
+│   │
+│   ├── platform/                        # ② 平台应用（完全自包含）
+│   │   ├── __init__.py
+│   │   ├── core/                        #    平台基底
+│   │   │   ├── dependencies.py          # 平台依赖（平台登录态、平台 DB 会话）
+│   │   │   ├── permission.py            # 平台权限体系（平台角色/权限校验）
+│   │   │   ├── security.py              # 平台 JWT（独立密钥、独立签发）
+│   │   │   └── middlewares.py           # 平台中间件
+│   │   ├── common/
+│   │   │   ├── enums.py                 # 平台枚举（租户状态、套餐状态…）
+│   │   │   └── constants.py
+│   │   └── modules/                     #    平台业务（一个业务一个 module）
+│   │       ├── auth/                    # 平台认证（平台管理员登录）
+│   │       │   ├── model.py             # 平台用户表（sys_platform_user）
+│   │       │   ├── schema.py
+│   │       │   ├── crud.py
+│   │       │   ├── service.py
+│   │       │   └── controller.py
+│   │       ├── user/                    # 平台用户管理
+│   │       ├── role/                    # 平台角色（平台级角色）
+│   │       ├── tenant/                  # 租户管理
+│   │       ├── package/                 # 套餐
+│   │       ├── order/                   # 订单
+│   │       ├── invoice/                 # 发票
+│   │       └── monitoring/              # 监控
+│   │
+│   ├── tenant/                          # ③ 租户应用（完全自包含）
+│   │   ├── __init__.py
+│   │   ├── core/                        #    租户基底
+│   │   │   ├── dependencies.py          # 租户依赖（租户登录态、租户 DB 会话+search_path）
+│   │   │   ├── permission.py            # 租户权限体系（租户角色/权限校验）
+│   │   │   ├── security.py              # 租户 JWT（独立密钥、独立签发）
+│   │   │   └── middlewares.py           # 租户中间件（租户识别、schema 切换）
+│   │   ├── common/
+│   │   │   ├── enums.py
+│   │   │   └── constants.py
+│   │   └── modules/                     #    租户业务（一个业务一个 module）
+│   │       ├── auth/                    # 租户认证（租户用户登录）
+│   │       │   ├── model.py             # 租户用户表（tenant_user）
+│   │       │   ├── schema.py
+│   │       │   ├── crud.py
+│   │       │   ├── service.py
+│   │       │   └── controller.py
+│   │       ├── user/                    # 租户用户
+│   │       ├── role/                    # 租户角色
+│   │       ├── dept/                    # 部门
+│   │       ├── menu/                    # 菜单
+│   │       ├── dict/                    # 字典
+│   │       ├── notice/                  # 通知
+│   │       ├── ticket/                  # 工单
+│   │       └── log/                     # 日志
+│   │
+│   └── api/
+│       ├── __init__.py
+│       └── v1.py                        # 聚合：/api/v1/platform/* + /api/v1/tenant/*
+│
+├── alembic/
+│   ├── platform/                        # 迁移 public schema
+│   └── tenant/                          # 迁移所有 tenant_{id} schema
+├── env/
+├── scripts/
+├── static/
+├── templates/
+├── tests/
+└── pyproject.toml
+
++++++++++++++++++++++++++++
+backend/
+├── app/
+│   ├── main.py
+│   │
+│   ├── shared/              # ① 全局共享层（唯一的基础设施层）
+│   │   ├── database.py
+│   │   ├── schema_context.py
+│   │   ├── redis_client.py
+│   │   ├── base_crud.py
+│   │   ├── base_model.py    # PlatformBase / TenantBase
+│   │   ├── base_schema.py
+│   │   ├── logger.py
+│   │   ├── exceptions.py
+│   │   ├── constants.py
+│   │   ├── enums.py
+│   │   ├── request.py
+│   │   ├── response.py
+│   │   ├── utils/           # 工具函数也直接放 shared 下，不再单独一层
+│   │   │   ├── captcha.py
+│   │   │   ├── email.py
+│   │   │   ├── hash.py
+│   │   │   └── ...
+│   │   └── config/
+│   │       ├── setting.py
+│   │       └── path_conf.py
+│   │
+│   ├── platform/            # ② 平台应用
+│   │   ├── base/            #    平台基底（替代原 platform/core）
+│   │   │   ├── dependencies.py
+│   │   │   ├── permission.py
+│   │   │   ├── security.py
+│   │   │   └── middlewares.py
+│   │   ├── enums.py         #    平台枚举
+│   │   └── modules/
+│   │       ├── auth/
+│   │       ├── user/
+│   │       ├── role/
+│   │       └── ...
+│   │
+│   └── tenant/              # ③ 租户应用
+│       ├── base/            #    租户基底（替代原 tenant/core）
+│       │   ├── dependencies.py
+│       │   ├── permission.py
+│       │   ├── security.py
+│       │   └── middlewares.py
+│       ├── enums.py
+│       └── modules/
+│           ├── auth/
+│           ├── user/
+│           └── ...
+│
+└── ...
+
+
+如果你打算重构，建议按这个顺序推进，降低风险：
+
+1. 第一步：数据库迁移到 PG + Schema 隔离 （影响最大，先做）
+   
+   - 改 database.py 、加 schema_context.py
+   - 写租户创建脚本（自动建 schema + 跑迁移）
+   - Alembic 拆分 platform/tenant
+2. 第二步：目录结构调整 （纯文件移动，风险低）
+   
+   - 把 backend/ 改名为 services/api/
+   - 内部按 common/core/utils/platform/tenant/plugin/api 重组
+   - 更新 Docker、部署脚本路径
+3. 第三步：异步 → 同步改造 （业务代码改动大）
+   
+   - SQLAlchemy 换同步版
+   - 去掉 async/await
+   - 验证所有接口
+4. 第四步：平台/租户逻辑彻底隔离 （业务重构）
+   
+   - 把现有模块归类到 platform/business 或 tenant/business
+   - API 路由前缀调整 💡 重要提醒 ：这三步改动都很大，建议在独立分支上做，每步完成后充分测试再合并。特别是 PG Schema 隔离，涉及数据迁移，务必先备份。
+需要我针对其中某一步给出更具体的实现代码吗？比如 PG Schema 切换的完整实现，或者目录重组的具体迁移方案？
+
+
+
+# ==========================================================
+# backend/app/ 目录结构说明
+# ==========================================================
+#
+# app/
+# ├── __init__.py              # 包初始化
+# ├── init_app.py              # 应用初始化入口（路由注册、中间件、事件等）
+# │
+# ├── api/                     # REST API 接口层
+# │   └── v1/                  # API 版本控制
+# │       ├── module_common/   # 公共模块（文件上传、健康检查、监控）
+# │       ├── module_monitor/  # 监控模块（缓存、在线用户、资源、服务器）
+# │       ├── module_platform/ # 平台模块（邮箱、发票、菜单、订单、套餐、插件、租户）
+# │       └── module_system/   # 系统模块（认证、部门、字典、日志、通知、参数、岗位、角色、工单、用户）
+# │
+# ├── common/                  # 公共定义（常量、数据类、枚举、请求/响应封装）
+# ├── config/                  # 配置管理（路径配置、全局设置类）
+# ├── core/                    # 核心模块
+# │   ├── base_crud.py         # CRUD 基类
+# │   ├── base_model.py        # SQLAlchemy 模型基类
+# │   ├── database.py          # 数据库引擎与会话管理
+# │   ├── dependencies.py      # FastAPI 依赖注入
+# │   ├── exceptions.py        # 自定义异常
+# │   ├── middlewares.py       # 中间件（CORS、日志、GZip、租户、请求追踪）
+# │   ├── router_class.py      # 路由类（权限控制）
+# │   └── security.py          # 安全相关（密码哈希、JWT、权限验证）
+# │
+# ├── plugin/                  # 插件系统（可插拔模块）
+# │   ├── module_ai/           # AI 模块（AI 对话、WebSocket）
+# │   ├── module_example/      # 示例模块（demo 演示）
+# │   ├── module_generator/    # 代码生成器模块
+# │   └── module_task/         # 任务模块（定时任务、工作流）
+# │
+# ├── scripts/                 # 初始化脚本
+# │   ├── initialize.py        # 数据库初始化入口
+# │   └── data/                # 初始数据 JSON（菜单、角色、用户等）
+# │
+# ├── utils/                   # 工具函数
+# │   ├── common_util.py       # 通用工具
+# │   ├── email_util.py        # 邮件发送
+# │   ├── excel_util.py        # Excel 处理
+# │   ├── gen_util.py          # 代码生成工具
+# │   ├── jinja2_template_util.py # Jinja2 模板工具
+# │   ├── payment.py           # 支付集成
+# │   ├── pdf_generator.py     # PDF 生成
+# │   ├── upload_util.py       # 文件上传
+# │   └── xss_util.py          # XSS 防护
+# │
+# └── alembic/                 # 数据库迁移（Alembic）
+#     ├── versions/            # 迁移版本文件
+#     ├── env.py               # Alembic 环境配置
+#     └── script.py.mako       # 迁移脚本模板
+
+
+
+
+
+
+
+
+
