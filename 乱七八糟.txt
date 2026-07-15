@@ -93,59 +93,121 @@ backend/
 ├── tests/
 └── pyproject.toml
 
-+++++++++++++++++++++++++++
-backend/
-├── app/
-│   ├── main.py
-│   │
-│   ├── shared/              # ① 全局共享层（唯一的基础设施层）
-│   │   ├── database.py
-│   │   ├── schema_context.py
-│   │   ├── redis_client.py
-│   │   ├── base_crud.py
-│   │   ├── base_model.py    # PlatformBase / TenantBase
-│   │   ├── base_schema.py
-│   │   ├── logger.py
-│   │   ├── exceptions.py
-│   │   ├── constants.py
-│   │   ├── enums.py
-│   │   ├── request.py
-│   │   ├── response.py
-│   │   ├── utils/           # 工具函数也直接放 shared 下，不再单独一层
-│   │   │   ├── captcha.py
-│   │   │   ├── email.py
-│   │   │   ├── hash.py
-│   │   │   └── ...
-│   │   └── config/
-│   │       ├── setting.py
-│   │       └── path_conf.py
-│   │
-│   ├── platform/            # ② 平台应用
-│   │   ├── base/            #    平台基底（替代原 platform/core）
-│   │   │   ├── dependencies.py
-│   │   │   ├── permission.py
-│   │   │   ├── security.py
-│   │   │   └── middlewares.py
-│   │   ├── enums.py         #    平台枚举
-│   │   └── modules/
-│   │       ├── auth/
-│   │       ├── user/
-│   │       ├── role/
-│   │       └── ...
-│   │
-│   └── tenant/              # ③ 租户应用
-│       ├── base/            #    租户基底（替代原 tenant/core）
-│       │   ├── dependencies.py
-│       │   ├── permission.py
-│       │   ├── security.py
-│       │   └── middlewares.py
-│       ├── enums.py
-│       └── modules/
-│           ├── auth/
-│           ├── user/
-│           └── ...
-│
-└── ...
+
+
+我创建了一些目录  platform-base、platform-biz、tenant-base、tenant-biz
+我设想是 平台和租户分离 分common、core（或者省略，放common或者根据功能或其他维度捡包）、utils、plugin、platform-base、platform-biz、tenant-base、tenant-biz，
+平台base专注于平台的基层建设，平台的biz专注于平台的业务，租户的同理
+包含但不限于平台用户和租户用户各自独有、rbac、jwt等等
+平台和租户各自的业务包内一个业务模块一个module，例如 module_ai 、 module_task 等等
+module包含整个业务流程，也包括模型，
+但是因为对于租户隔离，我有一些新的设想，所以在此之前，可能需要先把租户隔离的逻辑重写一下。
+改用了pg，pg对schema级别的隔离友好，改为一个租户一个 Namespace
+
+我不清楚项目具体的隔离机制，但是应该跟我想的不一样。
+总的来说，结构需要重构，具体业务逻辑也需要重构，都是跟平台与租户之间的分层、租户与租户之间的隔离，这些有关的
+你分析下，需要从哪开始？ 分几步走？
+
+先回答问题，不用动代码
+
+
+┌──────────────────────────────────────────────┐
+│              PostgreSQL Database              │
+│                                              │
+│  Schema: platform          Schema: tenant_xx  │
+│  ├── platform_user         ├── sys_user       │
+│  ├── platform_role         ├── sys_role       │
+│  ├── platform_menu         ├── sys_menu       │
+│  ├── platform_dept         ├── sys_dept        │
+│  ├── platform_tenant       ├── biz_order      │
+│  ├── platform_package      ├── biz_xxx        │
+│  └── ...                   └── ...            │
+│                                              │
+│  Schema: shared (只读引用表)                   │
+│  ├── sys_dict_type                          │
+│  └── sys_dict_data                          │
+└──────────────────────────────────────────────┘
+
+backend/app/
+├── common/              ← 枚举、常量、响应封装
+├── core/                ← 引擎、session、中间件基类
+├── utils/               ← 工具函数
+├── platform-base/       ← 平台基座：平台用户、平台RBAC、平台JWT、租户管理
+├── platform-biz/         ← 平台业务：套餐、订单、插件、发票...
+├── tenant-base/          ← 租户基座：租户用户、租户RBAC、租户JWT
+├── tenant-biz/           ← 租户业务：module_ai、module_task...
+└── plugin/              ← 插件（跨平台/租户的独立模块）
+
+
+建议方案 A ，配合连接池的 reset 回调确保 search_path 在连接归还时清理。这是 Django 多租户、PostgreSQL RLS 等方案的主流做法。
+## 分步计划
+### 第一步：重写租户隔离基础设施（影响面最大，必须先做）
+目标 ：从行级隔离改为 schema 级隔离
+
+具体内容：
+
+1. database.py 重写 — 支持动态 search_path 切换的 session 工厂
+2. TenantMiddleware 重写 — 解析租户后 SET search_path ，请求结束 reset
+3. base_model.py 重写 — 移除 TenantMixin ，平台模型指定 schema="platform" ，租户模型 schema 动态注入
+4. CRUDBase 重写 — 移除 tenant_id WHERE 注入逻辑（schema 已经隔离了）
+5. Auth/JWT 拆分 — 平台认证和租户认证走不同链路
+这一步完成后，旧的 tenant_id 列隔离就不存在了，后续步骤才能基于新的隔离层构建。
+
+### 第二步：目录结构重组
+目标 ：按 platform-base / platform-biz / tenant-base / tenant-biz 重新组织代码
+
+具体内容：
+
+1. 创建新的目录结构
+2. 将现有模型迁移到对应的 base 包
+3. 将现有 CRUD/Service/Controller 迁移到对应的 biz 包
+4. 更新所有 import 路径
+### 第三步：拆分平台 RBAC 和租户 RBAC
+目标 ：平台和租户各自独立的用户、角色、菜单、权限
+
+具体内容：
+
+1. 平台用户模型 + 平台 JWT 认证链路
+2. 租户用户模型 + 租户 JWT 认证链路
+3. 平台角色/菜单/权限
+4. 租户角色/菜单/权限（受套餐约束）
+5. Permission 类拆分为 PlatformPermission 和 TenantPermission
+### 第四步：迁移业务模块
+目标 ：每个业务模块归入 platform-biz 或 tenant-biz
+
+具体内容：
+
+- 平台业务： tenant （租户管理）、 package （套餐）、 order （订单）、 invoice （发票）、 email （邮件配置）、 plugin （插件管理）
+- 租户业务： user （租户用户）、 role （租户角色）、 dept （租户部门）、 dict （字典）、 notice （通知）、 ticket （工单）、 position （岗位）、 log （日志）
+- 插件： module_ai 、 module_task 、 module_generator 根据归属迁移
+### 第五步：数据库迁移
+目标 ：Alembic 迁移脚本 + 数据搬迁
+
+具体内容：
+
+1. 创建 platform schema + 平台表
+2. 创建 shared schema + 共享引用表
+3. 为现有租户创建对应的 tenant_xx schema
+4. 从旧表搬迁数据到新 schema
+5. 下线旧表
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 如果你打算重构，建议按这个顺序推进，降低风险：
@@ -155,21 +217,7 @@ backend/
    - 改 database.py 、加 schema_context.py
    - 写租户创建脚本（自动建 schema + 跑迁移）
    - Alembic 拆分 platform/tenant
-2. 第二步：目录结构调整 （纯文件移动，风险低）
-   
-   - 把 backend/ 改名为 services/api/
-   - 内部按 common/core/utils/platform/tenant/plugin/api 重组
-   - 更新 Docker、部署脚本路径
-3. 第三步：异步 → 同步改造 （业务代码改动大）
-   
-   - SQLAlchemy 换同步版
-   - 去掉 async/await
-   - 验证所有接口
-4. 第四步：平台/租户逻辑彻底隔离 （业务重构）
-   
-   - 把现有模块归类到 platform/business 或 tenant/business
-   - API 路由前缀调整 💡 重要提醒 ：这三步改动都很大，建议在独立分支上做，每步完成后充分测试再合并。特别是 PG Schema 隔离，涉及数据迁移，务必先备份。
-需要我针对其中某一步给出更具体的实现代码吗？比如 PG Schema 切换的完整实现，或者目录重组的具体迁移方案？
+
 
 
 

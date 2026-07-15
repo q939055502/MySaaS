@@ -1,10 +1,10 @@
 from sqlalchemy import Boolean, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.base_model import ModelMixin, TenantMixin
+from app.core.base_model import ModelMixin, TenantModelMixin
 
 
-class DictTypeModel(ModelMixin, TenantMixin):
+class DictTypeModel(ModelMixin, TenantModelMixin):
     """
     字典类型表
 
@@ -28,7 +28,7 @@ class DictTypeModel(ModelMixin, TenantMixin):
     )
 
 
-class DictDataModel(ModelMixin, TenantMixin):
+class DictDataModel(ModelMixin, TenantModelMixin):
     """
     字典数据表
 

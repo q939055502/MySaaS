@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.base_model import ModelMixin, TenantMixin
+from app.core.base_model import ModelMixin, PlatformModelMixin
 
 if TYPE_CHECKING:
     from app.api.v1.module_platform.package.model import PackageModel
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from app.api.v1.module_system.user.model import UserModel
 
 
-class OrderModel(ModelMixin, TenantMixin):
+class OrderModel(ModelMixin, PlatformModelMixin):
     """platform_order — 订单表
 
     支持两种订单类型：
@@ -43,7 +43,7 @@ class OrderModel(ModelMixin, TenantMixin):
     plugin: Mapped["PluginModel | None"] = relationship("PluginModel", lazy="selectin")
 
 
-class PaymentRecordModel(ModelMixin, TenantMixin):
+class PaymentRecordModel(ModelMixin, PlatformModelMixin):
     """platform_payment_record — 支付记录表
 
     status: 0=处理中 1=成功 2=失败
@@ -66,7 +66,7 @@ class PaymentRecordModel(ModelMixin, TenantMixin):
     order: Mapped["OrderModel"] = relationship("OrderModel", lazy="selectin")
 
 
-class RefundModel(ModelMixin, TenantMixin):
+class RefundModel(ModelMixin, PlatformModelMixin):
     """platform_refund — 退款表
 
     status: 1=申请中 2=已退款 3=已驳回 4=已取消

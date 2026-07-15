@@ -3,13 +3,13 @@ from typing import TYPE_CHECKING
 from sqlalchemy import ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.base_model import ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import ModelMixin, PlatformModelMixin, UserMixin
 
 if TYPE_CHECKING:
     from app.api.v1.module_platform.order.model import OrderModel
 
 
-class InvoiceModel(ModelMixin, TenantMixin, UserMixin):
+class InvoiceModel(ModelMixin, PlatformModelMixin, UserMixin):
     """
     平台发票表
 

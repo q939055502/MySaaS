@@ -4,7 +4,7 @@ from sqlalchemy import ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.common.enums import PermissionFilterStrategy
-from app.core.base_model import MappedBase, ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import MappedBase, ModelMixin, TenantModelMixin, UserMixin
 
 if TYPE_CHECKING:
     from app.api.v1.module_platform.menu.model import MenuModel
@@ -61,7 +61,7 @@ class RoleDeptsModel(MappedBase):
     )
 
 
-class RoleModel(ModelMixin, TenantMixin, UserMixin):
+class RoleModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     角色模型
 

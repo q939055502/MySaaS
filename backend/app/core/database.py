@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from redis import exceptions
 from redis.asyncio import Redis
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine, NullPool, create_engine, event
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.sql import text
 
 from app.config.setting import settings
 from app.core.base_model import MappedBase
@@ -69,18 +70,52 @@ def create_async_engine_and_session(
                 data="请启用 app/config/setting.py: SQL_DB_ENABLE",
             )
         # 异步数据库引擎
-        async_engine = create_async_engine(
-            url=db_url,
-            echo=settings.DATABASE_ECHO,
-            echo_pool=settings.ECHO_POOL,
-            pool_pre_ping=settings.POOL_PRE_PING,
-            future=settings.FUTURE,
-            pool_recycle=settings.POOL_RECYCLE,
-            pool_size=settings.POOL_SIZE,
-            max_overflow=settings.MAX_OVERFLOW,
-            pool_timeout=settings.POOL_TIMEOUT,
-            pool_use_lifo=settings.POOL_USE_LIFO,
-        )
+        if settings.DATABASE_TYPE == "sqlite":
+            async_engine = create_async_engine(
+                url=db_url,
+                echo=settings.DATABASE_ECHO,
+                echo_pool=settings.ECHO_POOL,
+                pool_pre_ping=settings.POOL_PRE_PING,
+                future=settings.FUTURE,
+                pool_recycle=settings.POOL_RECYCLE,
+                pool_size=settings.POOL_SIZE,
+                max_overflow=settings.MAX_OVERFLOW,
+                pool_timeout=settings.POOL_TIMEOUT,
+                pool_use_lifo=settings.POOL_USE_LIFO,
+                poolclass=NullPool,
+            )
+        else:
+            async_engine = create_async_engine(
+                url=db_url,
+                echo=settings.DATABASE_ECHO,
+                echo_pool=settings.ECHO_POOL,
+                pool_pre_ping=settings.POOL_PRE_PING,
+                future=settings.FUTURE,
+                pool_recycle=settings.POOL_RECYCLE,
+                pool_size=settings.POOL_SIZE,
+                max_overflow=settings.MAX_OVERFLOW,
+                pool_timeout=settings.POOL_TIMEOUT,
+                pool_use_lifo=settings.POOL_USE_LIFO,
+            )
+
+            # 为 PostgreSQL 添加连接事件监听器，确保 search_path 在连接归还时重置
+            @event.listens_for(async_engine.sync_engine, "connect")
+            def set_search_path(dbapi_connection, connection_record):
+                with dbapi_connection.cursor() as cursor:
+                    # 设置默认 search_path 为 public, shared
+                    cursor.execute("SET SESSION search_path TO public, shared")
+
+            @event.listens_for(async_engine.sync_engine, "checkout")
+            def set_tenant_search_path(dbapi_connection, connection_record, connection_proxy):
+                # 在连接借出时，会话变量会被重置，这里不做任何操作
+                # 实际的 search_path 设置将在请求处理时通过 SQL 执行
+                pass
+
+            @event.listens_for(async_engine.sync_engine, "checkin")
+        def reset_search_path_on_checkin(dbapi_connection, connection_record):
+            # 在连接归还到池时，重置 search_path
+            with dbapi_connection.cursor() as cursor:
+                cursor.execute("SET SESSION search_path TO platform, shared")
     except Exception as e:
         logger.error(f"❌ 数据库连接失败 {e}")
         raise
@@ -98,6 +133,18 @@ def create_async_engine_and_session(
 
 engine, db_session = create_engine_and_session()
 async_engine, async_db_session = create_async_engine_and_session()
+
+
+async def set_tenant_schema(session, tenant_schema: str):
+    """
+    为当前会话设置租户 schema
+    
+    Args:
+        session: 数据库会话
+        tenant_schema: 租户 schema 名称
+    """
+    # 设置 search_path 为租户 schema + shared，确保能访问共享表
+    await session.execute(text(f"SET LOCAL search_path TO \"{tenant_schema}\", shared"))
 
 
 async def create_tables() -> None:

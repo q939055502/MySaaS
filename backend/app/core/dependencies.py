@@ -25,14 +25,16 @@ from app.core.security import OAuth2Schema, decode_access_token
 _package_menu_cache: dict[int, tuple[float, list[int]]] = {}
 
 
-async def db_getter() -> AsyncGenerator[AsyncSession, None]:
+async def db_getter(request: Request) -> AsyncGenerator[AsyncSession, None]:
     """数据库会话 — 请求级生命周期管理。
-
+    
     一个 HTTP 请求内所有 SQL 共享同一个事务：要么全成功，要么全失败。
     读操作也走这个事务（牺牲一点 MVCC 隔离换取读已写一致性）。
     """
     async with async_db_session() as session:
         async with session.begin():
+            # 将数据库会话注入到请求状态中，供中间件设置租户 schema
+            request.state.db = session
             yield session
 
 

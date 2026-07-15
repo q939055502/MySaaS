@@ -102,7 +102,8 @@ class Permission:
             if hasattr(role, "menus") and role.menus:
                 menu_ids.update(menu.id for menu in role.menus if menu.status == 0)
 
-        # 租户用户：菜单列表也受套餐约束（请求级缓存避免重复 DB 查询）
+        # 在新的 schema 隔离架构下，菜单权限由 schema 级别控制，不再需要套餐约束
+        # 保留原有逻辑以备后续扩展
         if self.auth.tenant_id and menu_ids:
             cache_attr = "_cached_package_menu_ids"
             cached = getattr(self.auth, cache_attr, None)

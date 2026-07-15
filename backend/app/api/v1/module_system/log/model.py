@@ -1,10 +1,10 @@
 from sqlalchemy import Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.base_model import ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import ModelMixin, TenantModelMixin, UserMixin
 
 
-class LoginLogModel(ModelMixin, TenantMixin, UserMixin):
+class LoginLogModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     登录日志模型
     """
@@ -23,7 +23,7 @@ class LoginLogModel(ModelMixin, TenantMixin, UserMixin):
     msg: Mapped[str | None] = mapped_column(String(255), nullable=True, comment="提示消息")
 
 
-class OperationLogModel(ModelMixin, TenantMixin, UserMixin):
+class OperationLogModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     操作日志模型
     """

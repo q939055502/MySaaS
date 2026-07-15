@@ -14,10 +14,12 @@ from starlette.types import ASGIApp
 from app.api.v1.module_system.params.service import ParamsService
 from app.common.response import ErrorResponse
 from app.config.setting import settings
+from app.core.database import set_tenant_schema
 from app.core.exceptions import CustomException
 from app.core.logger import logger
 from app.core.request_context import RequestContext, clear_current_tenant, reset_correlation_id, set_correlation_id, set_current_tenant
 from app.core.security import decode_access_token
+from app.core.tenant_schema_manager import set_schema_by_tenant_type
 from app.utils.ip_local_util import get_client_ip
 
 
@@ -228,11 +230,25 @@ class TenantMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         if request.method == "OPTIONS" or _tenant_is_whitelisted(request.url.path):
             return await call_next(request)
+        
+        # 从请求中提取租户信息
+        tenant_id = None
         try:
-            set_current_tenant(await _extract_tenant_from_token(request))
+            tenant_id = await _extract_tenant_from_token(request)
+            set_current_tenant(tenant_id)
         except Exception:
             logger.exception("租户中间件异常: path={}", request.url.path)
+        
         try:
-            return await call_next(request)
+            # 先执行请求处理
+            response = await call_next(request)
+            
+            # 如果请求中有数据库会话，设置相应的 schema
+            # 通过 request.state 获取数据库会话并设置 search_path
+            if hasattr(request.state, 'db') and tenant_id is not None:
+                # 根据租户 ID 设置相应的 schema
+                await set_schema_by_tenant_type(request.state.db, tenant_id)
+            
+            return response
         finally:
             clear_current_tenant()

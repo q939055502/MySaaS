@@ -1,10 +1,10 @@
 from sqlalchemy import Boolean, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.base_model import ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import ModelMixin, TenantModelMixin, UserMixin
 
 
-class ParamsModel(ModelMixin, TenantMixin, UserMixin):
+class ParamsModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     系统参数表
 

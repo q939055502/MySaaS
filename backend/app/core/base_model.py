@@ -44,16 +44,6 @@ class ModelMixin(MappedBase):
 
     基础模型混合类 Mixin: 一种面向对象编程概念, 使结构变得更加清晰
 
-    数据隔离设计原则：
-    ==================
-    数据权限 (created_id/updated_id):
-        - 配合角色的data_scope字段实现精细化权限控制
-        - 1:仅本人
-        - 2:本部门
-        - 3:本部门及以下
-        - 4:全部数据
-        - 5:自定义
-
     SQLAlchemy加载策略说明:
     - select(默认): 延迟加载,访问时单独查询
     - joined: 使用LEFT JOIN预加载
@@ -115,39 +105,113 @@ class ModelMixin(MappedBase):
     )
 
 
-class TenantMixin(MappedBase):
+class PlatformModelMixin(MappedBase):
     """
-    租户隔离字段 Mixin
-
-    业务表通过 tenant_id 关联 platform_tenant，实现行级数据隔离。
-    平台超级管理员（is_superuser 且 tenant_id=1）在数据层不按租户过滤。
+    平台模型混入类 - 用于平台专属表，固定使用 platform schema
     """
-
+    
     __abstract__ = True
+    __table_args__ = {"schema": "platform"}
 
-    tenant_id: Mapped[int] = mapped_column(
+    # 基础字段
+    id: Mapped[int] = mapped_column(
         Integer,
-        ForeignKey("platform_tenant.id", ondelete="RESTRICT", onupdate="CASCADE"),
-        nullable=False,
-        default=1,
+        primary_key=True,
+        autoincrement=True,
+        comment="主键ID",
         index=True,
-        comment="租户ID",
+    )
+    uuid: Mapped[str] = mapped_column(
+        String(64),
+        default=uuid4_str,
+        nullable=False,
+        unique=True,
+        comment="UUID全局唯一标识",
+        index=True,
+    )
+    is_deleted: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False,
+        comment="是否已删除(0:未删除 1:已删除)",
+        index=True,
+    )
+    created_time: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.now,
+        nullable=False,
+        comment="创建时间",
+        index=True,
+    )
+    updated_time: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.now,
+        onupdate=datetime.now,
+        nullable=False,
+        comment="更新时间",
+        index=True,
+    )
+    deleted_time: Mapped[datetime | None] = mapped_column(
+        DateTime,
+        default=None,
+        nullable=True,
+        comment="删除时间",
+        index=True,
     )
 
-    @declared_attr
-    def tenant_by(self) -> Mapped[Optional["TenantModel"]]:
-        """
-        租户关联关系（延迟加载，避免循环依赖）。
 
-        返回:
-        - Mapped[Optional[TenantModel]]: 租户 ORM 关系。
-        """
-        return relationship(
-            "TenantModel",
-            lazy="selectin",
-            foreign_keys=lambda: self.tenant_id,  # pyright: ignore[reportArgumentType]
-            uselist=False,
-        )
+class TenantModelMixin(MappedBase):
+    """
+    租户模型混入类 - 用于租户专属表，支持动态 schema
+    """
+    
+    __abstract__ = True
+
+    # 基础字段
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        autoincrement=True,
+        comment="主键ID",
+        index=True,
+    )
+    uuid: Mapped[str] = mapped_column(
+        String(64),
+        default=uuid4_str,
+        nullable=False,
+        unique=True,
+        comment="UUID全局唯一标识",
+        index=True,
+    )
+    is_deleted: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False,
+        comment="是否已删除(0:未删除 1:已删除)",
+        index=True,
+    )
+    created_time: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.now,
+        nullable=False,
+        comment="创建时间",
+        index=True,
+    )
+    updated_time: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.now,
+        onupdate=datetime.now,
+        nullable=False,
+        comment="更新时间",
+        index=True,
+    )
+    deleted_time: Mapped[datetime | None] = mapped_column(
+        DateTime,
+        default=None,
+        nullable=True,
+        comment="删除时间",
+        index=True,
+    )
 
 
 class UserMixin(MappedBase):

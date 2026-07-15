@@ -3,10 +3,10 @@ from datetime import datetime
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.base_model import MappedBase, ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import MappedBase, ModelMixin, TenantModelMixin, UserMixin
 
 
-class NoticeModel(ModelMixin, TenantMixin, UserMixin):
+class NoticeModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     通知公告表
     """

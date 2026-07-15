@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.base_model import MappedBase, ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import MappedBase, ModelMixin, TenantModelMixin, UserMixin
 
 if TYPE_CHECKING:
     from app.api.v1.module_platform.tenant.model import TenantModel
@@ -61,7 +61,7 @@ class UserPositionsModel(MappedBase):
     )
 
 
-class UserModel(ModelMixin, TenantMixin, UserMixin):
+class UserModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     用户模型
     """

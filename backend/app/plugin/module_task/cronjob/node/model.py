@@ -1,10 +1,10 @@
 from sqlalchemy import Boolean, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.base_model import ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import ModelMixin, TenantModelMixin, UserMixin
 
 
-class NodeModel(ModelMixin, TenantMixin, UserMixin):
+class NodeModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     节点类型模型 - 动态定义节点类型
     """

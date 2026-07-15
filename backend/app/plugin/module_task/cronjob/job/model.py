@@ -1,10 +1,10 @@
 from sqlalchemy import Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.base_model import ModelMixin, TenantMixin
+from app.core.base_model import ModelMixin, PlatformModelMixin
 
 
-class JobModel(ModelMixin, TenantMixin):
+class JobModel(ModelMixin, PlatformModelMixin):
     """
     任务执行日志表
     """

@@ -1,10 +1,10 @@
 from sqlalchemy import Boolean, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.base_model import ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import ModelMixin, TenantModelMixin, UserMixin
 
 
-class WorkflowNodeTypeModel(ModelMixin, TenantMixin, UserMixin):
+class WorkflowNodeTypeModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     节点类型：用于 Vue Flow 左侧 palette 与执行引擎解析。
     """

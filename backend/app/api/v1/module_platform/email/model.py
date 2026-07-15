@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
-from app.core.base_model import ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import ModelMixin, TenantModelMixin, UserMixin
 
 if TYPE_CHECKING:
     from app.api.v1.module_platform.email.model import EmailConfigModel
@@ -74,7 +74,7 @@ class EmailTemplateModel(ModelMixin):
         return value
 
 
-class EmailLogModel(ModelMixin, TenantMixin, UserMixin):
+class EmailLogModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     邮件发送日志表
 

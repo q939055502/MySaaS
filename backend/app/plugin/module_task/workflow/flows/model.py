@@ -1,10 +1,10 @@
 from sqlalchemy import JSON, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.base_model import ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import ModelMixin, TenantModelMixin, UserMixin
 
 
-class WorkflowModel(ModelMixin, TenantMixin, UserMixin):
+class WorkflowModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     工作流定义：Vue Flow 画布序列化 + 拓扑分层并行执行
     """

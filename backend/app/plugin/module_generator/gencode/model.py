@@ -3,11 +3,11 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 from sqlalchemy.sql import expression
 
 from app.config.setting import settings
-from app.core.base_model import ModelMixin, TenantMixin, UserMixin
+from app.core.base_model import ModelMixin, TenantModelMixin, UserMixin
 from app.utils.common_util import SqlalchemyUtil
 
 
-class GenTableModel(ModelMixin, TenantMixin, UserMixin):
+class GenTableModel(ModelMixin, TenantModelMixin, UserMixin):
     """
     代码生成表
     """
@@ -45,7 +45,7 @@ class GenTableModel(ModelMixin, TenantMixin, UserMixin):
         return class_name.strip()
 
 
-class GenTableColumnModel(ModelMixin, TenantMixin, UserMixin):
+class GenTableColumnModel(ModelMixin, TenantModelMixin, UserMixin):
     """代码生成表字段"""
 
     __tablename__: str = "gen_table_column"
